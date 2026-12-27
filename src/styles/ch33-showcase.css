@@ -1,0 +1,459 @@
+/* ================= 第 33 章独立游戏级黎明金极简 UI（#app.ch33-showcase） ================= */
+#ch33-top-bar,
+#ch33-bottom-island {
+  display: none;
+}
+
+#app.ch33-showcase #top-bar,
+#app.ch33-showcase #guided-step-ribbon,
+#app.ch33-showcase #live-vision-banner,
+#app.ch33-showcase #bottom-hud,
+#app.ch33-showcase #mobile-thumb-bar,
+#app.ch33-showcase #chrono-timeline-ribbon,
+#app.ch33-showcase #compact-subtitle-bar,
+#app.ch33-showcase #virtual-joystick {
+  display: none !important;
+}
+
+/* 第 33 章默认全屏沉浸画布：经文卷轴仅在点击「经文卷轴」时优雅滑出 */
+#app.ch33-showcase #scripture-dock {
+  top: 56px;
+  bottom: 16px;
+  left: 12px;
+  width: min(360px, 88cqw);
+  border-radius: 14px;
+  border: 1px solid rgba(228, 188, 119, 0.38);
+  background: rgba(21, 31, 41, 0.94);
+  backdrop-filter: blur(14px);
+  z-index: 54;
+  display: none;
+}
+
+#app.ch33-showcase.ch33-scripture-open #scripture-dock {
+  display: flex;
+}
+
+#app.ch33-showcase #ch33-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(50px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0;
+  z-index: 44;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(21, 31, 41, 0.9) 0%, rgba(16, 24, 33, 0.78) 100%);
+  border-bottom: 1px solid rgba(228, 188, 119, 0.34);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.ch33-top-left,
+.ch33-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ch33-top-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ch33-act-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f7edda;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch33-act-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(12, 19, 27, 0.56);
+  border: 1px solid rgba(228, 188, 119, 0.28);
+}
+
+.ch33-step-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(247, 237, 218, 0.66);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ch33-step-dot em {
+  font-style: normal;
+}
+
+.ch33-step-dot:hover {
+  color: #f7edda;
+  background: rgba(228, 188, 119, 0.14);
+}
+
+.ch33-step-dot.active {
+  background: rgba(228, 188, 119, 0.22);
+  border-color: rgba(228, 188, 119, 0.72);
+  color: #fde68a;
+}
+
+.ch33-step-dot.done {
+  color: #bbf7d0;
+}
+
+.ch33-step-sep {
+  color: rgba(228, 188, 119, 0.42);
+  font-size: 12px;
+}
+
+.ch33-chip-btn {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(228, 188, 119, 0.36);
+  background: rgba(28, 40, 53, 0.76);
+  color: #f7edda;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.ch33-chip-btn.hidden {
+  display: none !important;
+}
+
+.ch33-chip-btn:hover,
+.ch33-chip-btn.active {
+  border-color: #e4bc77;
+  background: rgba(146, 94, 34, 0.48);
+  color: #fffbeb;
+}
+
+.ch33-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(228, 188, 119, 0.36);
+  background: rgba(28, 40, 53, 0.76);
+  color: #e4bc77;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ch33-icon-btn:hover {
+  border-color: #e4bc77;
+  background: rgba(146, 94, 34, 0.45);
+}
+
+.ch33-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* 底部中央电影感交互浮岛 */
+#app.ch33-showcase #ch33-bottom-island {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(680px, calc(100cqw - 28px));
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 13px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 35, 47, 0.9) 0%, rgba(16, 24, 33, 0.94) 100%);
+  border: 1px solid rgba(228, 188, 119, 0.42);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 246, 224, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.ch33-island-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ch33-verse-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(228, 188, 119, 0.16);
+  border: 1px solid rgba(228, 188, 119, 0.46);
+  color: #e4bc77;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ch33-phase-meta {
+  font-size: 12px;
+  color: rgba(247, 237, 218, 0.72);
+  font-weight: 600;
+}
+
+.ch33-subtitle {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.52;
+  color: #f7edda;
+  letter-spacing: 0.02em;
+}
+
+.ch33-escort-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ch33-escort-strip.hidden,
+.ch33-warning-bar.hidden {
+  display: none !important;
+}
+
+.ch33-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 34, 0.72);
+  border: 1px solid rgba(228, 188, 119, 0.28);
+  font-size: 12px;
+}
+
+.ch33-status-chip b {
+  color: #f7edda;
+  font-weight: 600;
+}
+
+.ch33-status-chip em {
+  font-style: normal;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.ch33-strain-tag {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.ch33-strain-tag[data-tier="从容"] {
+  color: #9bc5a2;
+  background: rgba(155, 197, 162, 0.14);
+  border: 1px solid rgba(155, 197, 162, 0.36);
+}
+
+.ch33-strain-tag[data-tier="吃力"] {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.44);
+}
+
+.ch33-strain-tag[data-tier="濒危"] {
+  color: #fca5a5;
+  background: rgba(201, 111, 91, 0.24);
+  border: 1px solid rgba(201, 111, 91, 0.65);
+}
+
+.ch33-status-chip[data-state="从容"] em,
+.ch33-status-chip[data-state="已到齐"] em,
+.ch33-status-chip[data-state="已到营地"] em {
+  color: #9bc5a2;
+}
+
+.ch33-status-chip[data-state="吃力"] {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.ch33-status-chip[data-state="吃力"] em,
+.ch33-status-chip[data-state="落后"] em {
+  color: #fbbf24;
+}
+
+.ch33-status-chip[data-state="濒危"] {
+  border-color: rgba(201, 111, 91, 0.72);
+  background: rgba(127, 29, 29, 0.46);
+}
+
+.ch33-status-chip[data-state="濒危"] em {
+  color: #fca5a5;
+}
+
+.ch33-warning-bar {
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: rgba(146, 64, 14, 0.34);
+  border: 1px solid rgba(245, 158, 11, 0.56);
+  color: #fef3c7;
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+
+.ch33-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ch33-btn {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 188, 119, 0.42);
+  background: rgba(31, 45, 59, 0.88);
+  color: #f7edda;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ch33-btn:hover:not(:disabled) {
+  border-color: #f3d295;
+  background: rgba(56, 74, 92, 0.94);
+  transform: translateY(-1px);
+}
+
+.ch33-btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.ch33-btn.primary {
+  background: linear-gradient(180deg, #b87424 0%, #854d12 100%);
+  border-color: #f3d295;
+  color: #fffbeb;
+  box-shadow: 0 4px 16px rgba(184, 116, 36, 0.34);
+}
+
+.ch33-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #c9832c 0%, #965917 100%);
+  box-shadow: 0 6px 20px rgba(228, 188, 119, 0.42);
+}
+
+.ch33-btn.ghost {
+  flex: 0 0 auto;
+  background: rgba(21, 31, 41, 0.65);
+  border-color: rgba(228, 188, 119, 0.28);
+  color: rgba(247, 237, 218, 0.82);
+}
+
+.ch33-btn.is-toggled {
+  border-color: #86efac;
+  background: rgba(21, 128, 61, 0.36);
+  color: #dcfce7;
+}
+
+.ch33-btn.is-assigned,
+.ch33-btn:disabled {
+  opacity: 0.72;
+  cursor: default;
+  border-color: rgba(134, 239, 172, 0.45);
+  background: rgba(20, 48, 42, 0.75);
+}
+
+.ch33-btn span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
+.ch33-btn span em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(247, 237, 218, 0.76);
+}
+
+.ch33-btn > em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(134, 239, 172, 0.2);
+  color: #bbf7d0;
+}
+
+.ch33-btn kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(10, 16, 24, 0.56);
+  border: 1px solid rgba(228, 188, 119, 0.35);
+  color: #e4bc77;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ch33-inline-hint {
+  font-size: 12px;
+  color: rgba(247, 237, 218, 0.72);
+  padding: 0 4px;
+}
+
+.ch33-inline-status {
+  width: 100%;
+  text-align: center;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 13.5px;
+  color: #fde68a;
+  padding: 6px 8px;
+}
+
+#app.ch33-showcase .ch33-btn.is-busy {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+#app.ch33-showcase #story-banner {
+  top: 60px !important;
+}
+

@@ -1,0 +1,34 @@
+{
+  "name": "genesis-covenant-lands",
+  "private": true,
+  "version": "0.2.0",
+  "description": "创世记：圣约之地 — 帝国时代风格 2.5D 等轴测圣经即时策略网页游戏",
+  "type": "module",
+  "scripts": {
+    "release:guard": "[ ! -f \"$HOME/bin/release-guard.mjs\" ] || node \"$HOME/bin/release-guard.mjs\"",
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "map": "node scripts/gen-code-map.mjs",
+    "map:check": "node scripts/gen-code-map.mjs --check",
+    "sync:theme": "node scripts/sync-theme-tokens.mjs",
+    "check:colors": "node scripts/check-hardcoded-colors.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "chapters": "node scripts/gen-chapter-index.mjs",
+    "chapters:check": "node scripts/gen-chapter-index.mjs --check",
+    "clean:temp": "node scripts/clean-temp.mjs",
+    "audit": "node scripts/check-hardcoded-colors.mjs && node scripts/audit-fidelity.mjs && node scripts/audit-story.mjs && node scripts/audit-bible.mjs && node scripts/audit-ch13.mjs && node scripts/audit-scripture.mjs && node scripts/audit-facing.mjs && node scripts/audit-audio.mjs && node scripts/gen-chapter-index.mjs --check && node scripts/audit-shell.mjs && node scripts/audit-species.mjs && node scripts/audit-template-c.mjs && node scripts/audit-tpl-i.mjs && node scripts/audit-template-a.mjs && node scripts/audit-template-d.mjs && node scripts/audit-tpl-e.mjs && node scripts/audit-tpl-h.mjs && node scripts/audit-chapter-nav.mjs && node scripts/audit-regions.mjs && node scripts/audit-regions.mjs --selftest && node scripts/nav-routes.mjs && node scripts/nav-routes.mjs --selftest",
+    "build": "npm run check:boundaries && npm run audit && tsc --noEmit && vite build && vite build --mode jabbok && vite build --mode bible && vite build --mode ch33page && vite build --mode ch13page && vite build --mode chapterpage && vite build --mode immerse && vite build --mode atlas && node scripts/export-offline.mjs && node scripts/export-bible-offline.mjs && node scripts/clean-temp.mjs",
+    "build:ch33": "npm run check:boundaries && npm run audit && tsc --noEmit && vite build --mode ch33only && node scripts/clean-temp.mjs",
+    "test:flows": "node scripts/flow-tests/run.mjs",
+    "test:flows:dist": "node scripts/flow-tests/gate.mjs --dist=dist",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 5188",
+    "deploy": "npm run -s release:guard -- pre && node scripts/stage-ignored-media.mjs && npm run build && node scripts/check-dist-assets.mjs --dist=dist && node scripts/perf-gate.mjs --dist=web && npm run -s test:flows:dist && npm run -s release:guard -- final && npx wrangler deploy && npm run -s release:guard -- done && node scripts/probe-live-assets.mjs ${DEPLOY_PROBE_BASE:-https://genesis-sinai.josh-zeng.workers.dev} --dist=dist",
+    "deploy:ch33": "npm run -s release:guard -- pre --channel ch33 && npm run build:ch33 && node scripts/check-dist-assets.mjs --dist=dist-ch33 && node scripts/perf-gate.mjs --dist=ch33 && npm run -s release:guard -- final --channel ch33 && npx wrangler deploy --config wrangler.ch33.jsonc && npm run -s release:guard -- done --channel ch33",
+    "check": "npm run check:boundaries && npm run audit && tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

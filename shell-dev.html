@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>章节外壳 · 开发页（假章）</title>
+  </head>
+  <!-- 只在开发服（npm run dev）里存在：任何 vite build 模式的 input 都不含本文件，不进 dist、不进线上。?ch=0&act=1&qa=1 ；页面标记与第 13 章页面是同一套（类名沿用 ch13- 前缀） -->
+  <body>
+    <main id="ch13-root" class="ch13-root" aria-label="章节外壳开发页">
+      <canvas id="ch13-canvas" class="ch13-canvas"></canvas>
+
+      <header class="ch13-top" aria-label="章节">
+        <span class="ch13-top-kicker" id="ch13-kicker">创世记 13 章</span>
+        <strong class="ch13-top-title" id="ch13-act-title"></strong>
+      </header>
+
+      <section class="ch13-bottom" aria-label="经文与操作">
+        <article class="ch13-card hidden" id="ch13-card" role="button" tabindex="0" aria-label="经文卡，点一下展开或收起">
+          <div class="ch13-card-list" id="ch13-card-list"></div>
+        </article>
+        <div class="ch13-hint hidden" id="ch13-hint" role="status" aria-live="polite">
+          <span class="ch13-hint-text" id="ch13-hint-text"></span>
+          <span class="ch13-chips hidden" id="ch13-chips"></span>
+          <button type="button" class="ch13-btn hidden" id="ch13-hint-btn"></button>
+        </div>
+        <div class="ch13-closing hidden" id="ch13-closing">
+          <span class="ch13-hint-text" id="ch13-closing-text">创世记 13:8–17 到这里。</span>
+          <button type="button" class="ch13-btn" id="ch13-restart-btn">再玩一次</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/ui/shell/devMain.ts"></script>
+  </body>
+</html>

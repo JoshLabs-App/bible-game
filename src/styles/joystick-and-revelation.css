@@ -1,0 +1,326 @@
+/* ================= 左下角虚拟摇杆（兼顾触屏与鼠标推杆走位） ================= */
+.virtual-joystick {
+  position: fixed;
+  left: 382px;
+  bottom: 194px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.2s, transform 0.2s;
+  opacity: 0.84;
+}
+
+#app:not(.guided-mode) .virtual-joystick {
+  bottom: 182px;
+}
+
+#app.dock-collapsed .virtual-joystick {
+  left: 18px;
+}
+
+.virtual-joystick:hover,
+.virtual-joystick.active {
+  opacity: 1;
+}
+
+.joystick-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30, 41, 59, 0.72) 0%, rgba(11, 17, 28, 0.88) 100%);
+  border: 1.8px solid rgba(251, 191, 36, 0.58);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(251, 191, 36, 0.16);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.virtual-joystick.active .joystick-ring {
+  border-color: #fde047;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.45), inset 0 0 14px rgba(251, 191, 36, 0.26);
+}
+
+.joystick-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 58%, #92400e 100%);
+  border: 1.5px solid #fffbeb;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transform: translate(0px, 0px);
+  pointer-events: none;
+}
+
+.joystick-caption {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(254, 243, 199, 0.82);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.03em;
+}
+
+/* 桌面端默认隐藏手机专属底栏与按钮 */
+.mobile-only-btn,
+.mobile-thumb-bar,
+.mobile-scroll-backdrop {
+  display: none;
+}
+
+/* ================= 完成每步自动弹出的精致「摩西启示羊皮卡片」 ================= */
+.revelation-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  background: rgba(6, 10, 18, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: revFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes revFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.revelation-parchment-card {
+  width: min(580px, 94cqw);
+  max-height: min(86cqh, 720px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fcf5e3 0%, #f3e4c3 55%, #ead5a8 100%);
+  color: #2b1d0e;
+  border: 2.5px solid #925818;
+  border-radius: 16px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 0 32px rgba(146, 88, 24, 0.14);
+  padding: 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  animation: revCardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes revCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rev-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rev-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(146, 64, 14, 0.14);
+  border: 1px solid rgba(146, 64, 14, 0.36);
+  color: #7c2d12;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.rev-close-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 53, 15, 0.32);
+  background: rgba(255, 251, 235, 0.7);
+  color: #5c3412;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rev-close-icon-btn:hover {
+  background: rgba(254, 243, 199, 0.95);
+  border-color: #92400e;
+}
+
+.rev-close-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rev-card-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.35;
+  color: #3b1d06;
+  font-weight: 700;
+}
+
+.rev-scripture-box {
+  background: rgba(255, 252, 242, 0.78);
+  border: 1px solid rgba(146, 88, 24, 0.35);
+  border-left: 4px solid #b45309;
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rev-scripture-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.rev-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 83, 9, 0.45);
+  background: rgba(254, 243, 199, 0.9);
+  color: #78350f;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rev-replay-btn:hover {
+  background: #fde68a;
+}
+
+.rev-scripture-quote {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #271506;
+  max-height: 148px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.rev-study-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rev-dim-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.rev-dim-btn {
+  min-height: 40px;
+  padding: 6px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(146, 88, 24, 0.35);
+  background: rgba(255, 250, 235, 0.72);
+  color: #5c3412;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.rev-dim-btn.active {
+  background: linear-gradient(180deg, #92400e 0%, #78350f 100%);
+  border-color: #451a03;
+  color: #fffbeb;
+  box-shadow: 0 3px 8px rgba(120, 53, 15, 0.28);
+}
+
+.rev-study-card {
+  background: rgba(255, 252, 245, 0.68);
+  border: 1px solid rgba(146, 88, 24, 0.26);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.rev-study-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #7c2d12;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.rev-study-body {
+  font-size: 15px;
+  line-height: 1.68;
+  color: #2b1d0e;
+  user-select: text;
+}
+
+.rev-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.rev-secondary-btn {
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(120, 53, 15, 0.42);
+  background: rgba(255, 251, 235, 0.8);
+  color: #5c3412;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rev-secondary-btn:hover {
+  background: #fef3c7;
+}
+
+.rev-primary-btn {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #fde047;
+  background: linear-gradient(180deg, #c25e0e 0%, #853a08 100%);
+  color: #fffbeb;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.42);
+}
+
+.rev-primary-btn:hover {
+  filter: brightness(1.07);
+}
+

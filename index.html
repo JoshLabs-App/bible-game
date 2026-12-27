@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>创世记：何烈山启示与列国 — 45° 等轴测创世与古近东圣约沙盘</title>
+  </head>
+  <body>
+    <div id="app" class="guided-mode">
+      <!-- 全书 1–50 章统一 2.5D《帝国时代》等轴测沙盘主画布 -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ================= 顶部《帝国时代》青铜圣卷导航栏 ================= -->
+      <header id="top-bar" class="aoe-panel">
+        <div class="top-left-meta">
+          <div class="book-progress-pill" id="btn-progress-overview" title="点击打开创世记 1–50 章全书目录">
+            <span class="svg-icon" id="icon-scroll-top"></span>
+            <div class="prog-text">
+              <span class="prog-eyebrow">摩西五经 · 创世记全书 1533 节沙盘见证</span>
+              <strong id="val-book-progress">第 1 / 50 章 · 已学成 0 章</strong>
+            </div>
+          </div>
+
+          <button class="era-sync-chip" id="btn-era-sync" title="点击打开历史年代时间线与 3D 可旋转圆地球仪">
+            <span class="era-dot"></span>
+            <span id="val-era-sync">创世纪元 · 点击看年代与地球</span>
+          </button>
+        </div>
+
+        <div class="chapter-nav-center">
+          <button id="btn-prev-chapter" class="nav-step-btn" title="上一章">‹ 上一章</button>
+          <button class="chapter-crest" id="btn-open-chapters" title="点击展开 1–50 章目录任意跳转">
+            <span class="crest-sub" id="hud-toledot-label">何烈山启示 · 创世序幕</span>
+            <strong class="crest-main" id="hud-chapter-title">第 1 章 ▾</strong>
+          </button>
+          <button id="btn-next-chapter" class="nav-step-btn" title="下一章">下一章 ›</button>
+          <button id="btn-quick-ch33" class="top-chip-btn quick-ch33-btn" type="button" title="一键跳过当前序幕/章节，直达第 33 章（雅各与以扫和解 · 疏割搭棚 · 示剑筑坛）">直达33章 ›</button>
+          <a id="btn-jabbok-dawn" class="top-chip-btn gold-btn hidden" href="./jabbok.html">雅博天亮</a>
+        </div>
+
+        <div class="ctrl-group">
+          <button id="btn-global-atlas" class="top-chip-btn gold-btn" title="缩小查看 3D 可旋转圆地球仪、史前大陆板块猜想与年代时间线 [G]">
+            <span class="svg-icon" id="icon-globe-btn"></span>
+            <span class="hide-on-mobile">3D 地球与时间线</span>
+          </button>
+          <button id="btn-mobile-scroll" class="top-chip-btn mobile-only-btn" title="展开摩西羊皮书卷" aria-label="展开摩西羊皮书卷">
+            <span class="svg-icon" id="icon-mobile-scroll"></span>
+            <span>书卷</span>
+          </button>
+          <button id="btn-watch-intro" class="top-chip-btn gold-btn" title="观看 20 秒 Google Veo 3.1 创世记史诗片头大片">
+            <span class="svg-icon" id="icon-film-btn"></span>
+            <span class="hide-on-mobile">史诗片头</span>
+          </button>
+          <button id="btn-stele-hub" class="top-chip-btn gold-btn stele-hub-top-btn" title="查看圣言积分、角色头衔奖励与全部未做题列表" aria-label="打开圣卷碑题库">
+            <span class="svg-icon" id="icon-stele-hub"></span>
+            <span id="val-stele-points">0 分 · 待答 60</span>
+          </button>
+          <button id="btn-auto-mode" class="top-chip-btn" title="切换互动勘探与自动连播">
+            模式：互动勘探
+          </button>
+          <button id="btn-chapter-grid" class="top-chip-btn">50章目录</button>
+          <a href="./atlas.html?scene=ch33" class="top-chip-btn gold-btn" style="text-decoration:none" title="真实地理沙盘：11 章圣经真实地理考据，2.5D 等轴测地形，可点选地标与经文">真实地理沙盘</a>
+          <a href="./bible.html" class="top-chip-btn" style="text-decoration:none">全本圣经 · 新约之路</a>
+          <button id="btn-sound" class="top-chip-btn icon-only" title="开关古近东交响竖琴配乐" aria-label="开关背景音乐"></button>
+        </div>
+      </header>
+
+      <!-- 全书 1–50 章常驻年代时间线标尺（第 3–50 章非分幕态显示：一眼看清当前是哪个年代、前因后果与一键转地球） -->
+      <nav id="chrono-timeline-ribbon" class="aoe-panel chrono-timeline-ribbon" aria-label="创世记历史年代时间线"></nav>
+
+      <!-- 第 1–2 章及第 33 章专属：分幕互动路线条 -->
+      <nav id="guided-step-ribbon" class="aoe-panel" aria-label="摩西创世勘探分幕进度"></nav>
+
+      <!-- 第 1–2 章沙盘正上方：实时圣言刻录与摩西追问轻横幅（不挡操作，实时浮现刚解锁的经文） -->
+      <div id="live-vision-banner" class="aoe-panel">
+        <div class="lvb-top-row">
+          <span class="lvb-badge" id="lvb-badge">何烈山 · 荆棘中的呼召</span>
+          <div class="lvb-right-meta">
+            <span class="lvb-myth-tag" id="lvb-myth-tag">解答作者与缘起 · 摩西在何烈山领受启示</span>
+            <button id="btn-skip-sinai-voice" class="lvb-skip-btn hidden" type="button">跳过旁白 ›</button>
+          </div>
+        </div>
+        <div class="lvb-main-line" id="lvb-main-line">
+          操控摩西牧羊走近干旱嶙峋的何烈山谷，亲眼看见荒漠荆棘被火烧着却没有烧毁的大异象！
+        </div>
+      </div>
+
+      <!-- ================= 左侧摩西羊皮经文卷轴（全书 1–50 章统一） ================= -->
+      <aside id="scripture-dock" class="aoe-panel">
+        <div class="dock-header">
+          <div class="dock-title-wrap">
+            <span class="dock-badge" id="dock-scroll-badge">摩西书卷</span>
+            <strong id="dock-chapter-heading">创世记 第 1 章</strong>
+          </div>
+          <button id="btn-toggle-dock" class="mini-ghost-btn" title="折叠或展开摩西羊皮书卷">收起卷轴</button>
+        </div>
+
+        <div class="audio-player-box">
+          <div class="audio-main-row">
+            <button id="btn-play-narration" class="play-hero-btn">
+              <span class="svg-icon" id="icon-play-state"></span>
+              <span id="label-play-state">真人朗读</span>
+            </button>
+            <button id="btn-prev-verse" class="audio-mini-btn" title="上一节">上一节</button>
+            <button id="btn-next-verse" class="audio-mini-btn" title="下一节">下一节</button>
+            <button id="btn-rate" class="audio-mini-btn" title="切换朗读语速">1.0x</button>
+          </div>
+
+          <div class="audio-progress-wrap" id="audio-progress-track" title="点击进度条跳转已解锁经文">
+            <div class="audio-progress-fill" id="audio-progress-fill"></div>
+          </div>
+
+          <div class="audio-meta-row">
+            <span id="val-verse-counter">已刻录 0 / 31 节</span>
+            <span id="val-audio-time">00:00 / 04:00</span>
+            <button id="btn-voice-source" class="source-tag-btn" title="点击切换：AskBible 真人原声（默认） / 本机离线语音">
+              AskBible 真人原声
+            </button>
+          </div>
+        </div>
+
+        <div id="verse-list" class="verse-list"></div>
+      </aside>
+
+      <div id="compact-subtitle-bar" class="aoe-panel hidden">
+        <span class="compact-ref" id="compact-verse-ref">创 1:1</span>
+        <span class="compact-text" id="compact-verse-text"></span>
+        <button id="btn-expand-dock" class="mini-ghost-btn">展开摩西书卷</button>
+      </div>
+
+      <div id="story-banner" class="hidden">
+        <div class="banner-title" id="banner-title"></div>
+        <div class="banner-sub" id="banner-sub"></div>
+      </div>
+
+      <!-- 丝滑承上启下叙事帷幕：消除生硬切镜，以「有晚上，有早晨」圣经韵律串联每一幕 -->
+      <div id="narrative-curtain" class="narrative-curtain hidden" aria-live="polite">
+        <div class="nc-card">
+          <div class="nc-flame-ornament">✦</div>
+          <div class="nc-eyebrow" id="nc-eyebrow">有晚上，有早晨</div>
+          <h2 class="nc-title" id="nc-title">头一日礼成</h2>
+          <p class="nc-bridge" id="nc-bridge"></p>
+          <div class="nc-hint" id="nc-hint">点击任意处或按 [空格] 立即继续 · 进入下一幕圣言见证</div>
+        </div>
+      </div>
+
+      <!-- ================= 底部三栏《帝国时代》战术与四维读经控制台 ================= -->
+      <footer id="bottom-hud" class="aoe-panel">
+        <section class="hud-left" id="hud-left-site">
+          <div class="site-card-header">
+            <div>
+              <span class="site-region-tag" id="hud-site-region">西奈旷野 · 神的山</span>
+              <h3 id="hud-site-name">西奈山 · 何烈荆棘火</h3>
+              <div class="site-sub" id="hud-site-sub">Mount Sinai · 摩西执笔《创世记》起点</div>
+            </div>
+            <button id="btn-focus-retinue" class="mini-gold-btn" title="快捷键 [F] 镜头回到摩西/先祖">定位摩西</button>
+          </div>
+          <p class="site-geo-note" id="hud-site-note"></p>
+          <div class="journey-chips-row" id="hud-journey-chips"></div>
+        </section>
+
+        <section class="hud-center">
+          <div class="insight-pane" id="hud-study-pane">
+            <div class="pane-header study-pane-header">
+              <span id="hud-study-eyebrow">四维学圣经 · 破除异教迷思</span>
+              <span class="insight-tag" id="hud-insight-tag">秩序与关系</span>
+            </div>
+            <div class="study-dim-tabs" id="guided-study-tabs">
+              <button class="dim-tab-btn active" data-study-dim="geoAndRelation">① 秩序与关系</button>
+              <button class="dim-tab-btn" data-study-dim="scriptureDetail">② 经文细节</button>
+              <button class="dim-tab-btn" data-study-dim="hebrewAndRedemption">③ 经文意义</button>
+              <button class="dim-tab-btn" data-study-dim="worldHistorySync">④ 年代与背景</button>
+            </div>
+            <h4 class="insight-title" id="hud-insight-title"></h4>
+            <p class="insight-body" id="hud-insight-body"></p>
+          </div>
+
+          <div class="checkpoint-pane" id="hud-checkpoint-pane">
+            <div class="pane-header">
+              <span id="hud-cp-eyebrow">圣言启示见证 · 沙盘行动指令</span>
+              <small id="hud-checkpoint-status">待派遣 [1-4]</small>
+            </div>
+            <h4 class="cp-title" id="hud-cp-title"></h4>
+            <p class="cp-prompt" id="hud-cp-prompt"></p>
+            <div class="cp-actions" id="hud-cp-actions">
+              <button id="btn-exec-checkpoint" class="primary-gold-btn cp-btn">执行圣经行动</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-right" id="hud-right-minimap">
+          <div class="minimap-frame">
+            <canvas id="minimap-canvas" width="218" height="134"></canvas>
+          </div>
+          <div class="controls-microtip" id="hud-microtip">
+            左键点目标/右键走位 · [1-4] 快捷派遣 · 滚轮缩放
+          </div>
+        </section>
+      </footer>
+
+      <!-- 外层地图弹窗：全球同期人类古文明对照全图 -->
+      <div id="global-atlas-modal" class="modal-backdrop hidden"></div>
+
+      <!-- 《创世记》1–50 章全书目录与任意选章弹窗 -->
+      <div id="chapters-modal" class="modal-backdrop hidden">
+        <div class="chapters-dialog">
+          <div class="compendium-top">
+            <div>
+              <div class="hall-eyebrow">BOOK OF GENESIS · 统一 2.5D《帝国时代》沙盘 · 何烈山呼召启示创世至约瑟下埃及</div>
+              <h2>《创世记》1–50 章圣约历史全书目录</h2>
+            </div>
+            <div class="chapters-top-btns">
+              <button id="btn-dir-jump-ch33" class="primary-gold-btn" type="button">★ 直接进入第 33 章（雅各以扫和解）›</button>
+              <button id="btn-restart-ch1" class="secondary-gold-btn" type="button">重置并从何烈山重头体验第 1 章</button>
+              <button id="btn-close-chapters" class="ghost-close-btn" type="button">返回当前沙盘 [ESC]</button>
+            </div>
+          </div>
+          <div id="chapters-era-sections" class="chapters-era-sections"></div>
+        </div>
+      </div>
+
+      <!-- 圣经原典印证抉择弹窗（第 3–50 章使用） -->
+      <div id="choice-modal" class="modal-backdrop hidden">
+        <div class="parchment-dialog">
+          <div class="parchment-ref" id="choice-ref"></div>
+          <h2 id="choice-title"></h2>
+          <blockquote id="choice-quote"></blockquote>
+          <p class="choice-desc" id="choice-desc"></p>
+          <div id="choice-options" class="choice-options"></div>
+          <div id="choice-feedback" class="choice-feedback hidden"></div>
+        </div>
+      </div>
+
+      <!-- 第 1 / 2 章章末：摩西书卷四维收获总览 + 2题闯关盖印弹窗 -->
+      <div id="chapter-review-modal" class="modal-backdrop hidden">
+        <div class="review-dialog">
+          <div class="review-header">
+            <div>
+              <div class="hall-eyebrow" id="review-eyebrow">MOSES TORAH SCROLL CHECKPOINT</div>
+              <h2 id="review-title">创世记 第 1 章 · 摩西书卷四维盖印</h2>
+              <p class="review-sub" id="review-sub"></p>
+            </div>
+            <button id="btn-close-review" class="ghost-close-btn">返回回看沙盘</button>
+          </div>
+
+          <div class="review-takeaways-grid" id="review-takeaways"></div>
+
+          <div class="review-questions-wrap" id="review-questions"></div>
+
+          <div class="review-footer">
+            <span id="review-progress-tip" class="review-tip">请完成上方 2 道经文细读辨析以盖印摩西书卷</span>
+            <button id="btn-finish-chapter-next" class="primary-gold-btn" disabled>
+              请先答对上方 2 题解锁下一章
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 创世记结尾：完成进度由当前学习记录填写 -->
+      <div id="finale-modal" class="modal-backdrop hidden">
+        <div class="parchment-dialog victory-dialog">
+          <div class="parchment-ref">BOOK OF GENESIS · 创世记结尾与归回盼望</div>
+          <h2>抵达创世记结尾 · 应许仍在延续</h2>
+          <p class="choice-desc">
+            约瑟一百一十岁去世，他的棺材仍停在埃及。关于神将来眷顾与带回骸骨的嘱咐，把故事指向归回的盼望。可从目录回看，或继续未完成的章节。
+          </p>
+          <div class="victory-actions">
+            <button id="btn-finale-atlas" class="primary-gold-btn">回看地理与年代概览</button>
+            <button id="btn-finale-chapters" class="secondary-gold-btn">任选章节重温经文</button>
+            <button id="btn-finale-close" class="ghost-close-btn">留步中东沙盘</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手机端左下角虚拟摇杆（兼支持按住左下角区域自由推杆操控摩西走位） -->
+      <div id="virtual-joystick" class="virtual-joystick" aria-label="虚拟摇杆走位">
+        <div class="joystick-ring">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <span class="joystick-caption">推杆走位</span>
+      </div>
+
+      <!-- 手机竖屏专属底部大拇指单手行动卡坞 -->
+      <div id="mobile-thumb-bar" class="mobile-thumb-bar aoe-panel">
+        <div id="mobile-primary-actions" class="mobile-primary-actions"></div>
+      </div>
+
+      <!-- 手机端展开摩西羊皮书卷时的半透明遮罩 -->
+      <div id="mobile-scroll-backdrop" class="mobile-scroll-backdrop hidden"></div>
+
+      <!-- 路旁支线「圣卷碑 · 四维精读与有奖答题卡」（主线绝不强弹挡路，玩家随时点击石碑或从题库进入答题赢积分） -->
+      <div id="revelation-card-modal" class="revelation-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rev-card-title">
+        <div class="revelation-parchment-card">
+          <div class="rev-card-top">
+            <div class="rev-top-badges">
+              <span class="rev-card-eyebrow" id="rev-card-eyebrow">支线圣卷碑 · 四维精读与有奖印证</span>
+              <span class="rev-reward-pill" id="rev-stele-reward-pill">+50~70 圣言积分</span>
+            </div>
+            <button id="btn-rev-card-close" class="rev-close-icon-btn" type="button" aria-label="关闭圣卷碑卡片"></button>
+          </div>
+
+          <h2 class="rev-card-title" id="rev-card-title">何烈荆棘呼召碑</h2>
+
+          <!-- 明确玩法说明与一键直接跳过按钮（普通玩家一眼看懂：不答题也可畅玩主线） -->
+          <div class="rev-howto-banner">
+            <div class="rev-howto-text">
+              <strong>玩法说明：选做有奖问答 · 可随时直接跳过！</strong>
+              <span>主线剧情不设答题卡关！答对本题奖励 <b>+50~70 积分</b>（解锁角色金杖与光环）；不想做题请直接点右侧按钮回到沙盘，以后可在顶部「选做题」随时补做。</span>
+            </div>
+            <button id="btn-rev-top-skip" class="rev-top-skip-btn" type="button">直接跳过答题 ›</button>
+          </div>
+
+          <div class="rev-scripture-box">
+            <div class="rev-scripture-head">
+              <span id="rev-scripture-ref">圣言铭刻</span>
+              <button id="btn-rev-card-replay" class="rev-replay-btn" type="button">
+                <span class="svg-icon" id="icon-rev-replay"></span>
+                <span>重听本段</span>
+              </button>
+            </div>
+            <blockquote class="rev-scripture-quote" id="rev-scripture-quote"></blockquote>
+          </div>
+
+          <!-- 有奖答题区：答对奖励 +50 基础分 + 20 首答零错连击分 -->
+          <div class="rev-stele-quiz-box" id="rev-stele-quiz-section">
+            <div class="rev-quiz-header">
+              <span class="rev-quiz-tag" id="rev-quiz-status-tag">圣卷碑有奖问答 · 首答零错奖励 +70 分</span>
+              <span class="rev-quiz-pts" id="rev-quiz-points-now">当前总分 0</span>
+            </div>
+            <p class="rev-quiz-question" id="rev-quiz-question"></p>
+            <div class="rev-quiz-options" id="rev-quiz-options"></div>
+            <div class="rev-quiz-feedback hidden" id="rev-quiz-feedback"></div>
+          </div>
+
+          <div class="rev-study-section">
+            <div class="rev-dim-tabs" id="rev-card-dim-tabs">
+              <button class="rev-dim-btn active" data-rev-dim="geoAndRelation" type="button">① 秩序与关系</button>
+              <button class="rev-dim-btn" data-rev-dim="scriptureDetail" type="button">② 经文细节</button>
+              <button class="rev-dim-btn" data-rev-dim="hebrewAndRedemption" type="button">③ 原文与救恩</button>
+              <button class="rev-dim-btn" data-rev-dim="worldHistorySync" type="button">④ 同期世界</button>
+            </div>
+            <div class="rev-study-card">
+              <h3 class="rev-study-title" id="rev-card-study-title"></h3>
+              <p class="rev-study-body" id="rev-card-study-body"></p>
+            </div>
+          </div>
+
+          <div class="rev-card-footer">
+            <button id="btn-rev-open-hub" class="rev-secondary-btn" type="button">选做题库</button>
+            <button id="btn-rev-card-dismiss" class="rev-secondary-btn" type="button">做下一题 ›</button>
+            <button id="btn-rev-card-continue" class="rev-primary-btn" type="button">直接跳过答题 · 继续游戏 ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 圣卷碑题库与积分头衔中心：一键查找全书所有「还没有做的题」，可立即答题或传送至该石碑现场 -->
+      <div id="stele-hub-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stele-hub-heading">
+        <div class="stele-hub-dialog">
+          <div class="stele-hub-header">
+            <div>
+              <div class="hall-eyebrow">TORAH STELE QUEST HUB · 支线圣卷碑有奖题库（主线免挡 · 自由选做）</div>
+              <h2 id="stele-hub-heading">圣言积分头衔与「未做题」寻访名录</h2>
+              <p class="stele-hub-howto">玩法说明：全书 60 座圣卷碑均为<b>自愿选做</b>（绝不阻挡主线）——答对赢积分升头衔；若想专心玩剧情，点右侧<b>【直接跳过 · 返回游戏】</b>即可！</p>
+            </div>
+            <button id="btn-close-stele-hub" class="rev-top-skip-btn" type="button">直接跳过 · 返回游戏 ›</button>
+          </div>
+
+          <div class="stele-rank-banner">
+            <div class="stele-rank-left">
+              <div class="stele-rank-icon" id="icon-stele-trophy"></div>
+              <div>
+                <div class="stele-rank-line">
+                  <strong id="stele-hub-points">0 圣言积分</strong>
+                  <span class="stele-rank-badge" id="stele-hub-rank-title">旷野牧人</span>
+                </div>
+                <p class="stele-rank-desc" id="stele-hub-reward-desc"></p>
+              </div>
+            </div>
+            <div class="stele-rank-right">
+              <div class="stele-prog-label" id="stele-hub-next-tip"></div>
+              <div class="stele-prog-track">
+                <div class="stele-prog-fill" id="stele-hub-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stele-filter-tabs" id="stele-hub-tabs">
+            <button class="stele-tab-btn active" data-stele-filter="unanswered" type="button" id="tab-stele-unanswered">待做题 (60)</button>
+            <button class="stele-tab-btn" data-stele-filter="current" type="button" id="tab-stele-current">当前场景石碑</button>
+            <button class="stele-tab-btn" data-stele-filter="solved" type="button" id="tab-stele-solved">已盖印 (0)</button>
+          </div>
+
+          <div class="stele-hub-list" id="stele-hub-list"></div>
+        </div>
+      </div>
+
+      <!-- 非阻断式圣经原典动态异象浮窗（关键时刻轻柔浮现，播毕自动隐退，绝不遮挡主线操作） -->
+      <aside id="veo-epiphany-card" class="veo-epiphany-card hidden" aria-label="圣迹动态异象">
+        <div class="veo-epiphany-head">
+          <span class="veo-epiphany-tag" id="veo-epiphany-tag">圣经异象</span>
+          <button id="btn-close-veo-epiphany" class="veo-epiphany-close" type="button" aria-label="关闭异象浮窗"></button>
+        </div>
+        <div class="veo-epiphany-frame">
+          <video id="veo-epiphany-video" muted playsinline preload="metadata"></video>
+        </div>
+        <div class="veo-epiphany-caption" id="veo-epiphany-caption">何烈山岩台 · 荆棘被火烧着却未烧毁</div>
+      </aside>
+
+      <!-- 史诗序章片头剧院（严格按圣经原典与受造时序重制，支持一键直接跳过） -->
+      <div id="intro-cinema-modal" class="intro-cinema-backdrop hidden" role="dialog" aria-modal="true" aria-label="创世记何烈山启示与列国史诗片头">
+        <div class="intro-cinema-stage">
+          <div class="intro-cinema-topbar">
+            <div class="intro-cinema-brand">
+              <span class="intro-cinema-pill">圣经原典考据重制 · 史诗序章</span>
+              <strong>创世记：何烈山启示与列国</strong>
+            </div>
+            <div class="intro-top-actions">
+              <button id="btn-intro-jump-ch33" class="rev-top-skip-btn intro-ch33-btn" type="button">直接进入第 33 章 ›</button>
+              <button id="btn-skip-intro-cinema" class="rev-top-skip-btn" type="button">跳过片头 · 从第 1 章开始 ›</button>
+            </div>
+          </div>
+          <div class="intro-video-shell">
+            <video id="intro-cinema-video" playsinline preload="metadata" src="/video/genesis_intro.mp4"></video>
+            <button id="btn-unmute-intro" class="intro-unmute-pill hidden" type="button">
+              <span class="svg-icon" id="icon-intro-sound"></span>
+              <span>点击开启竖琴配乐</span>
+            </button>
+          </div>
+          <div class="intro-cinema-footer">
+            <span class="intro-cinema-sub">何烈山荆棘异象 · 黑暗中显太初光 · 六日创造 · 伊甸一源分四河 · 全书 50 章沙盘</span>
+            <div class="intro-footer-btns">
+              <button id="btn-footer-jump-ch33" class="secondary-gold-btn" type="button">跳过序幕 · 直达第 33 章 ›</button>
+              <button id="btn-enter-from-intro" class="primary-gold-btn" type="button">踏入何烈山沙盘 ›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

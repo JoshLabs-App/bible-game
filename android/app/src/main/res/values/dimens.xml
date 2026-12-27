@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 壳的尺寸与字号令牌 -->
+<resources>
+    <dimen name="shell_text_title">22sp</dimen>
+    <dimen name="shell_text_body">16sp</dimen>
+    <dimen name="shell_text_button">17sp</dimen>
+    <dimen name="shell_space">16dp</dimen>
+    <dimen name="shell_space_large">32dp</dimen>
+    <dimen name="shell_button_height">52dp</dimen>
+    <dimen name="shell_button_width">180dp</dimen>
+    <dimen name="shell_radius">12dp</dimen>
+</resources>

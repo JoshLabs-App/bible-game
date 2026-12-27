@@ -1,0 +1,337 @@
+@import '../../styles/tokens.css';
+
+:root {
+  /* 字号令牌：界面最小 12px */
+  --ch13-fs-micro: 12px;
+  --ch13-fs-small: 13px;
+  --ch13-fs-body: 14.5px;
+  --ch13-fs-btn: 15px;
+  --ch13-fs-verse: 16px;
+  --ch13-fs-title: 17px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ch33-night-bg);
+  color: var(--ch33-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ch13-root {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ch33-night-bg);
+}
+
+.ch13-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* 顶栏：章名 + 当前幕 */
+.ch13-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 14px max(16px, calc((100% - 520px) / 2 + 16px));
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--ch33-scrim), transparent);
+}
+
+.ch13-top-kicker {
+  font-size: var(--ch13-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ch33-gold);
+}
+
+.ch13-top-title {
+  font-family: 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  font-size: var(--ch13-fs-title);
+  font-weight: 700;
+  color: var(--ch33-ink);
+  text-shadow: 0 2px 10px var(--ch33-shadow-deep);
+}
+
+/* 声音开关：右上角 44×44，不压在游戏热点上；喇叭 + 斜杠两种状态 */
+.ch13-sound {
+  position: absolute;
+  top: calc(4px + env(safe-area-inset-top, 0px));
+  right: max(8px, calc((100% - 520px) / 2 + 8px));
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ch33-gold-line);
+  background: var(--ch33-surface);
+  color: var(--ch33-gold-bright);
+  box-shadow: 0 4px 12px var(--ch33-shadow-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ch13-sound[data-sound='off'] {
+  color: var(--ch33-ink-faint);
+  border-color: var(--ch33-parchment-line);
+}
+
+.ch13-sound[data-sound='on'] .ch13-sound-slash,
+.ch13-sound[data-sound='off'] .ch13-sound-wave {
+  display: none;
+}
+
+.ch13-sound:focus-visible {
+  outline: 2px solid var(--ch33-gold-bright);
+  outline-offset: 2px;
+}
+
+/* 底部：经文卡在上，提示条在下，互不遮挡 */
+.ch13-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+
+.ch13-bottom > * {
+  pointer-events: auto;
+}
+
+/* 经文卡：整章所有经文只走这一个组件（米色纸、深墨字），和提示条明显不同 */
+.ch13-card {
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ch33-parchment-line);
+  background: var(--ch33-parchment-card);
+  color: var(--ch33-parchment-ink);
+  box-shadow: 0 8px 24px var(--ch33-shadow-deep);
+  max-height: 52dvh;
+  overflow-y: auto;
+  cursor: pointer;
+  animation: ch13-rise 0.45s ease-out;
+}
+
+.ch13-verse {
+  display: none;
+}
+
+.ch13-verse:last-child,
+.ch13-card.expanded .ch13-verse {
+  display: block;
+}
+
+.ch13-verse + .ch13-verse {
+  margin-top: 10px;
+}
+
+.ch13-verse-ref {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--ch13-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ch33-parchment-muted);
+}
+
+.ch13-verse-text {
+  margin: 0;
+  font-family: 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  font-size: var(--ch13-fs-verse);
+  line-height: 1.65;
+}
+
+.ch13-card.expanded .ch13-verse:not(:last-child) .ch13-verse-text {
+  color: var(--ch33-parchment-muted);
+}
+
+/* 提示条：所有操作提示只走这一个组件（深色条 + 金字） */
+.ch13-hint,
+.ch13-closing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 52px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ch33-gold-line);
+  background: var(--ch33-surface);
+  color: var(--ch33-gold-bright);
+  box-shadow: 0 6px 18px var(--ch33-shadow-soft);
+}
+
+.ch13-hint.locked {
+  border-color: var(--ch33-terracotta-line);
+  color: var(--ch33-terracotta);
+}
+
+.ch13-hint.strain {
+  border-color: var(--ch33-danger-line);
+  color: var(--ch33-danger);
+}
+
+.ch13-hint.flash {
+  animation: ch13-flash 0.5s ease-out;
+}
+
+.ch13-hint-text {
+  flex: 1 1 140px;
+  font-size: var(--ch13-fs-body);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ch13-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+/* 「看过哪几个方向」是状态提示，不是按钮：没有底色、没有边框，小圆点 + 方向字；看过的亮起 */
+.ch13-seen {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--ch13-fs-small);
+  font-weight: 700;
+  color: var(--ch33-ink-faint);
+  pointer-events: none;
+}
+
+.ch13-seen::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ch33-ink-faint);
+}
+
+.ch13-seen.on {
+  color: var(--ch33-gold-bright);
+}
+
+.ch13-seen.on::before {
+  background: var(--ch33-gold);
+  border-color: var(--ch33-gold);
+  box-shadow: 0 0 6px var(--ch33-gold);
+}
+
+.ch13-btn {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ch33-gold);
+  background: var(--ch33-gold-tint);
+  color: var(--ch33-gold-bright);
+  font-size: var(--ch13-fs-btn);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ch13-btn:active {
+  background: var(--ch33-gold-line);
+}
+
+@keyframes ch13-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch13-flash {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* 横屏手机（高度很矮）：经文卡与提示条并排，字小一点，免得占去大半个屏幕 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .ch13-bottom {
+    max-width: none;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  }
+
+  .ch13-card {
+    flex: 1.5 1 0;
+    min-width: 0;
+    max-height: 34dvh;
+    padding: 8px 12px 9px;
+  }
+
+  .ch13-verse-text {
+    font-size: var(--ch13-fs-body);
+    line-height: 1.5;
+  }
+
+  .ch13-hint,
+  .ch13-closing {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+    padding: 6px 8px 6px 12px;
+  }
+
+  .ch13-top {
+    padding-bottom: 6px;
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BibleGame" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/shell_night</item>
+        <item name="android:colorBackground">@color/shell_night</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- 画面铺进前置摄像头孔所在的短边；网页用 env(safe-area-inset-*) 自己避让 -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

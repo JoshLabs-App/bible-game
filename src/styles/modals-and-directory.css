@@ -1,0 +1,642 @@
+/* ================= 弹窗通用与全球同期文明全图 ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 10, 18, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.atlas-dialog,
+.chapters-dialog {
+  width: min(1240px, 96cqw);
+  height: min(820px, 92cqh);
+  background: linear-gradient(180deg, #111a27 0%, #0b121c 100%);
+  border: 1.5px solid var(--bronze-border);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 20px;
+}
+
+.atlas-header,
+.compendium-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hall-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  margin-bottom: 2px;
+}
+
+.atlas-header h2,
+.compendium-top h2 {
+  font-size: 20px;
+  color: #fef3c7;
+}
+
+.era-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.era-tab-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(184, 137, 62, 0.35);
+  background: rgba(24, 34, 49, 0.85);
+  color: #cbd5e1;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.era-tab-btn.active {
+  background: linear-gradient(180deg, rgba(146, 64, 14, 0.65), rgba(69, 26, 3, 0.75));
+  border-color: #fbbf24;
+  color: #fffbeb;
+}
+
+.era-tab-range {
+  font-size: 10.5px;
+  color: #fcd34d;
+}
+
+.era-banner-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(14, 116, 144, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+
+.era-ref-badge {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(2, 132, 199, 0.35);
+  color: #bae6fd;
+  font-weight: 700;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.atlas-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
+}
+
+.world-map-stage {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid rgba(184, 137, 62, 0.45);
+  overflow: hidden;
+  background: #07131e;
+}
+
+.world-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.me-focus-box {
+  cursor: pointer;
+}
+.me-focus-box:hover rect {
+  fill: rgba(251, 191, 36, 0.2);
+}
+
+.world-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world-civ-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pin-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pin-color, #fbbf24);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px var(--pin-color, #fbbf24);
+  flex-shrink: 0;
+}
+
+.pin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(11, 18, 28, 0.88);
+  border: 1px solid rgba(229, 192, 123, 0.45);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.world-civ-pin.selected .pin-card {
+  border-color: #fde047;
+  background: rgba(69, 26, 3, 0.94);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+}
+
+.pin-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+.pin-sub {
+  font-size: 9.5px;
+  color: #cbd5e1;
+}
+
+.atlas-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.inspector-card {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: rgba(24, 34, 49, 0.9);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.inspector-region {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.inspector-card h3 {
+  font-size: 17px;
+  color: #fffbeb;
+  margin: 2px 0 6px;
+}
+
+.inspector-period-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.period-pill,
+.date-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(229, 192, 123, 0.35);
+  color: #fde68a;
+}
+
+.inspector-headline {
+  font-size: 13.5px;
+  color: #fef08a;
+  margin-bottom: 5px;
+}
+
+.inspector-body {
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #dbe4ef;
+  margin-bottom: 10px;
+}
+
+.biblical-link-box {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(146, 64, 14, 0.25);
+  border-left: 3px solid #fbbf24;
+}
+
+.link-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fcd34d;
+  margin-bottom: 3px;
+}
+
+.biblical-link-box p {
+  font-size: 12px;
+  line-height: 1.52;
+  color: #fef3c7;
+}
+
+.civ-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quick-list-title {
+  font-size: 11px;
+  color: var(--gold-soft);
+}
+
+.civ-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(20, 29, 43, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  cursor: pointer;
+}
+
+.civ-mini-row.active {
+  border-color: #fbbf24;
+  background: rgba(69, 26, 3, 0.55);
+}
+
+.civ-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.civ-mini-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+}
+
+.civ-mini-text strong {
+  color: #f1f5f9;
+  font-size: 12px;
+}
+
+.civ-mini-text span {
+  color: #94a3b8;
+}
+
+.scholarly-footnote {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+/* ================= 50章目录矩阵 ================= */
+.chapters-top-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.chapters-era-sections {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.era-section-block {
+  background: rgba(20, 29, 43, 0.72);
+  border: 1px solid rgba(184, 137, 62, 0.32);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.era-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.era-sec-head h3 {
+  font-size: 15px;
+  color: #fde68a;
+}
+
+.era-sec-head span {
+  font-size: 11.5px;
+  color: #7dd3fc;
+}
+
+.chapter-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.ch-card-btn {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 36, 0.9);
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ch-card-btn:hover {
+  border-color: var(--gold-bright);
+  background: rgba(41, 37, 36, 0.85);
+}
+
+.ch-card-btn.current {
+  border-color: #fde047;
+  background: linear-gradient(180deg, rgba(146, 64, 14, 0.6), rgba(30, 41, 59, 0.9));
+}
+
+.ch-card-btn.done {
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.ch-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gold-soft);
+}
+
+.ch-done-tag {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.ch-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fffbeb;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ================= 圣经原典抉择羊皮卷弹窗 ================= */
+.parchment-dialog {
+  width: min(640px, 92cqw);
+  background: linear-gradient(180deg, #fcf5e3 0%, #f1e3c3 100%);
+  color: var(--parchment-ink);
+  border: 2.5px solid #92400e;
+  border-radius: 12px;
+  padding: 22px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+}
+
+.parchment-ref {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 4px;
+}
+
+.parchment-dialog h2 {
+  font-size: 19px;
+  color: #451a03;
+  margin-bottom: 10px;
+}
+
+.parchment-dialog blockquote {
+  padding: 10px 14px;
+  border-left: 3.5px solid #b45309;
+  background: rgba(180, 83, 9, 0.08);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #451a03;
+  margin-bottom: 12px;
+}
+
+.choice-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3f2a14;
+  margin-bottom: 14px;
+}
+
+.choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.choice-opt-btn {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #b45309;
+  background: #fffbeb;
+  color: #291d12;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.choice-opt-btn:hover {
+  background: #fef3c7;
+  border-color: #78350f;
+}
+
+.choice-opt-btn strong {
+  font-size: 13.5px;
+}
+
+.choice-opt-btn span {
+  font-size: 11.5px;
+  color: #78350f;
+}
+
+.choice-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.choice-feedback.good {
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+}
+
+.choice-feedback.retry {
+  background: #fee2e2;
+  border: 1px solid #dc2626;
+  color: #7f1d1d;
+}
+
+.victory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ================= 窄屏与分屏自适应优化 ================= */
+@container app-viewport (max-width: 1480px) {
+  .era-sync-chip {
+    display: none;
+  }
+}
+
+@container app-viewport (max-width: 1260px) {
+  .prog-eyebrow {
+    display: none;
+  }
+
+  #scripture-dock {
+    width: clamp(274px, 34cqw, 344px);
+  }
+
+  #bottom-hud {
+    grid-template-columns: 1fr 222px;
+  }
+
+  .hud-left {
+    display: none;
+  }
+}
+
+@container app-viewport (max-width: 1120px) {
+  .top-left-meta {
+    display: none;
+  }
+
+  #btn-chapter-grid {
+    display: none;
+  }
+
+  .chapter-nav-center {
+    justify-content: flex-start;
+  }
+}
+
+@container app-viewport (max-width: 960px) {
+  #top-bar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .book-progress-pill {
+    padding: 4px 8px;
+  }
+
+  .nav-step-btn {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .chapter-crest {
+    padding: 3px 9px;
+  }
+
+  .top-chip-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  #bottom-hud {
+    grid-template-columns: 1fr 196px;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .minimap-frame canvas {
+    width: 184px;
+    height: 118px;
+    display: block;
+  }
+
+  .era-tabs-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .atlas-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .world-map-stage {
+    min-height: 300px;
+  }
+
+  .atlas-inspector {
+    overflow-y: visible;
+  }
+}
+
+
+/* 手机窄屏：全书目录标题栏改成上下排，不再把标题挤成一根竖条（NAV-1 B2） */
+@media (max-width: 720px) {
+  .chapters-dialog {
+    padding: 12px;
+  }
+
+  .compendium-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .compendium-top > div:first-child {
+    min-width: 0;
+  }
+
+  .compendium-top h2 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .chapters-top-btns {
+    flex-wrap: wrap;
+  }
+
+  .chapters-top-btns button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    white-space: normal;
+  }
+}

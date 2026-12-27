@@ -1,0 +1,12 @@
+/* 01圣经游戏 样式总表入口（单一色彩令牌 + 按职责拆分的模块化样式层） */
+@import './styles/tokens.css';
+@import './styles/base-and-navigation.css';
+@import './styles/bottom-hud.css';
+@import './styles/modals-and-directory.css';
+@import './styles/guided-study.css';
+@import './styles/joystick-and-revelation.css';
+@import './styles/mobile-thumb.css';
+@import './styles/stele-quests.css';
+@import './styles/cinema-and-globe.css';
+@import './styles/ch33-showcase.css';
+@import './styles/ch33-stage-cards.css';

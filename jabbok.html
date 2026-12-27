@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141d26" />
+    <title>雅博天亮 · 创世记</title>
+  </head>
+  <body>
+    <main id="jabbok" aria-labelledby="scene-title" data-phase="rise" data-action="lift" aria-busy="true">
+      <canvas id="dawn-world" aria-hidden="true"></canvas>
+      <header class="dawn-header">
+        <a class="back-link" href="./?ch=33">‹ 创世记</a>
+        <div class="dawn-heading">
+          <h1 id="scene-title">雅博天亮</h1>
+          <p id="scene-place">家人昨夜已渡河</p>
+        </div>
+        <div class="dawn-settings">
+          <button id="dawn-sound" type="button" aria-pressed="false">声音</button>
+          <button id="dawn-zoom" type="button" aria-pressed="false">近景</button>
+        </div>
+      </header>
+      <div class="dawn-indicator" id="dawn-indicator" hidden aria-hidden="true">↑ 往上扶</div>
+      <footer class="dawn-footer">
+        <section class="dawn-scroll" aria-label="和合本经文">
+          <div class="dawn-scroll-head">
+            <span id="dawn-reference">创世记 32:30</span>
+            <button id="dawn-study" type="button" aria-haspopup="dialog">查到 <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="dawn-verse"></p>
+          <p id="dawn-sound-status" role="status" hidden></p>
+        </section>
+        <div class="dawn-controls">
+          <button id="dawn-action" type="button" disabled>扶起雅各</button>
+          <span id="dawn-walk-help" class="visually-hidden">松手停下。也可以按住空格键或回车键前进。</span>
+          <span id="dawn-status" class="visually-hidden" role="status"></span>
+        </div>
+      </footer>
+      <dialog id="dawn-notes" aria-labelledby="study-title">
+        <div class="study-top">
+          <span>查到 · 创世记</span>
+          <form method="dialog"><button type="submit" aria-label="合上查经">关闭</button></form>
+        </div>
+        <h2 id="study-title"></h2>
+        <div id="study-content"></div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/ui/jabbokDawnView.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,536 @@
+/* 《创世记》第 33 章 · 全画幅无界电影叙事画卷样式（100% 消费 tokens.css 令牌，零野生色值、零毛玻璃） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ch33-night-bg);
+  color: var(--ch33-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.im-shell {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  background: var(--ch33-night-bg);
+  color: var(--ch33-ink);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 主剧场区（画卷舞台 + 底部无缝融合经文叙事台） */
+.im-cinema-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--ch33-night-bg);
+}
+
+/* 顶部悬浮轻盈信息与工具（不设横条挡山景） */
+.im-float-top {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.im-loc-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--ch33-surface);
+  border: 1px solid var(--ch33-gold-line);
+  min-width: 0;
+  max-width: 62%;
+}
+
+.im-loc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ch33-gold-bright);
+  flex-shrink: 0;
+}
+
+.im-loc-book {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ch33-gold-bright);
+  white-space: nowrap;
+}
+
+.im-loc-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--ch33-gold-line);
+  flex-shrink: 0;
+}
+
+.im-loc-place {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ch33-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.im-top-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.im-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ch33-gold-line);
+  background: var(--ch33-surface);
+  color: var(--ch33-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.im-chip-btn.is-active {
+  background: var(--ch33-gold-tint);
+  border-color: var(--ch33-gold);
+  color: var(--ch33-gold-bright);
+}
+
+/* 画布舞台（占据主视野，底部与叙事台同色自然衔接） */
+.im-canvas-stage {
+  flex: 1;
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.im-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 首次进入静候开播按钮 */
+.im-start-gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 16px 22px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.im-start-gate.is-hidden {
+  display: none;
+}
+
+.im-start-cta {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--ch33-gold);
+  background: var(--ch33-surface-solid);
+  color: var(--ch33-ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 32px var(--ch33-shadow-deep);
+  cursor: pointer;
+}
+
+.im-start-cta:hover {
+  border-color: var(--ch33-gold-bright);
+}
+
+/* 底部无缝融合的经文与现场实况叙事台 */
+.im-narrative-deck {
+  flex-shrink: 0;
+  padding: 4px 16px max(12px, env(safe-area-inset-bottom));
+  background: var(--ch33-night-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 12;
+}
+
+.im-deck-inner {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* 经文与画面规模实况对账条 */
+.im-fact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--ch33-surface-soft);
+  border-left: 2.5px solid var(--ch33-gold);
+}
+
+.im-fact-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ch33-ink-muted);
+  min-width: 0;
+}
+
+.im-fact-ref {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ch33-gold);
+}
+
+/* 当前节和合本原典大字展示区 */
+.im-scripture-focus {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.im-verse-main {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--ch33-ink);
+  letter-spacing: 0.01em;
+}
+
+.im-vnum {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ch33-gold-tint);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ch33-gold-bright);
+  vertical-align: 1px;
+}
+
+.im-spk {
+  font-weight: 700;
+}
+
+.im-spk-esau {
+  color: var(--ch33-terracotta);
+}
+
+.im-spk-jacob {
+  color: var(--ch33-gold-bright);
+}
+
+/* 六幕快捷定位条 */
+.im-movements-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.im-move-pill {
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--ch33-surface-soft);
+  background: var(--ch33-surface-soft);
+  color: var(--ch33-ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.im-move-pill.is-done {
+  color: var(--ch33-ink-muted);
+}
+
+.im-move-pill.is-active {
+  background: var(--ch33-gold-tint);
+  border-color: var(--ch33-gold-line);
+  color: var(--ch33-gold-bright);
+}
+
+/* 二十节刻度进度条与播放控制行 */
+.im-transport-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.im-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.im-play-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--ch33-gold);
+  background: var(--ch33-gold-tint);
+  color: var(--ch33-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.im-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--ch33-gold-line);
+  background: var(--ch33-surface-soft);
+  color: var(--ch33-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.im-timeline-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.im-track-box {
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.im-track-bg {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ch33-surface-solid);
+  border: 1px solid var(--ch33-gold-line);
+  position: relative;
+  overflow: hidden;
+}
+
+.im-track-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ch33-gold);
+}
+
+.im-track-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.im-tick {
+  position: absolute;
+  top: 9px;
+  width: 1px;
+  height: 6px;
+  background: var(--ch33-ink-faint);
+}
+
+.im-time-readout {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ch33-ink-muted);
+  white-space: nowrap;
+}
+
+/* ==================== 可开关的全章羊皮书卷对照栏（手机抽屉 / 桌面同屏侧栏） ==================== */
+.im-scroll-drawer {
+  width: 380px;
+  height: 100%;
+  background: var(--ch33-parchment);
+  color: var(--ch33-parchment-ink);
+  border-left: 1px solid var(--ch33-parchment-line);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.im-scroll-drawer.is-closed {
+  display: none;
+}
+
+.im-drawer-head {
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  border-bottom: 1px solid var(--ch33-parchment-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.im-drawer-title {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ch33-parchment-ink);
+}
+
+.im-drawer-close {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ch33-parchment-line);
+  background: var(--ch33-parchment-card);
+  color: var(--ch33-parchment-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.im-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  user-select: text;
+}
+
+.im-drawer-verse {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ch33-parchment-ink);
+  cursor: pointer;
+}
+
+.im-drawer-verse:hover {
+  background: var(--ch33-parchment-card);
+}
+
+.im-drawer-verse.is-active {
+  background: var(--ch33-parchment-card);
+  border-left-color: var(--ch33-gold-deep);
+  font-weight: 600;
+}
+
+.im-drawer-vnum {
+  flex-shrink: 0;
+  min-width: 18px;
+  font-family: -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ch33-parchment-muted);
+}
+
+.im-drawer-verse.is-active .im-drawer-vnum {
+  color: var(--ch33-gold-deep);
+}
+
+/* 窄屏适配：隐藏过长副标，六幕按钮紧凑双排或缩写，书卷抽屉改为底部半屏弹层 */
+@media (max-width: 767px) {
+  .im-loc-sep,
+  .im-loc-place {
+    display: none;
+  }
+
+  .im-loc-pill {
+    max-width: none;
+  }
+
+  .im-verse-main {
+    font-size: 16.5px;
+    line-height: 1.58;
+  }
+
+  .im-movements-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .im-scroll-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 62dvh;
+    border-left: none;
+    border-top: 1px solid var(--ch33-gold-line);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 36px var(--ch33-shadow-deep);
+  }
+}
+
+@media (min-width: 1024px) {
+  .im-verse-main {
+    font-size: 20.5px;
+  }
+
+  .im-narrative-deck {
+    padding: 6px 28px 16px;
+  }
+}

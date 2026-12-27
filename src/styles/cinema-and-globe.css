@@ -1,0 +1,714 @@
+/* ================= Google Veo 3.1 史诗片头剧院与圣迹动态异象浮窗 ================= */
+.intro-cinema-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 35%, rgba(28, 22, 14, 0.92) 0%, rgba(5, 8, 16, 0.97) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.intro-cinema-backdrop.hidden,
+.veo-epiphany-card.hidden {
+  display: none !important;
+}
+
+.intro-cinema-stage {
+  width: min(460px, 94cqw);
+  max-height: 92cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 20, 16, 0.96) 0%, rgba(11, 15, 26, 0.98) 100%);
+  border: 1.5px solid rgba(245, 208, 118, 0.72);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(245, 158, 11, 0.22);
+}
+
+.intro-cinema-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intro-cinema-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.intro-cinema-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fde047;
+}
+
+.intro-cinema-brand strong {
+  font-size: 15px;
+  color: #fffbeb;
+}
+
+.intro-video-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: calc(92cqh - 148px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05070e;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-video-shell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-unmute-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #fef08a;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fef9c3;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.intro-cinema-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intro-cinema-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+/* 非阻断式圣迹动态异象画中画浮窗 */
+.veo-epiphany-card {
+  position: fixed;
+  right: 18px;
+  bottom: 196px;
+  z-index: 920;
+  width: 158px;
+  padding: 7px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(22, 27, 42, 0.94) 0%, rgba(10, 14, 24, 0.96) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.78);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 158, 11, 0.25);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.veo-epiphany-card.fading-out {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  pointer-events: none;
+}
+
+.veo-epiphany-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  padding: 0 2px;
+}
+
+.veo-epiphany-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fde047;
+}
+
+.veo-epiphany-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.veo-epiphany-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.veo-epiphany-frame {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #070b14;
+  border: 1px solid rgba(253, 224, 71, 0.38);
+}
+
+.veo-epiphany-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.veo-epiphany-caption {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  color: #fef9c3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container app-viewport (max-width: 820px) {
+  .intro-cinema-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro-cinema-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro-cinema-footer .primary-gold-btn {
+    width: 100%;
+  }
+
+  .veo-epiphany-card {
+    right: 10px;
+    top: 138px;
+    bottom: auto;
+    width: 112px;
+    padding: 5px;
+    border-radius: 11px;
+  }
+
+  .veo-epiphany-caption {
+    font-size: 10px;
+  }
+}
+
+/* ================= 全书常驻历史年代时间线标尺 + 3D 可旋转圆地球仪 ================= */
+.chrono-timeline-ribbon {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  height: 38px;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  overflow-x: auto;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  background: linear-gradient(90deg, rgba(11, 19, 32, 0.94) 0%, rgba(18, 26, 40, 0.94) 100%);
+}
+
+.chrono-timeline-ribbon::-webkit-scrollbar {
+  height: 0;
+}
+
+#app.guided-mode #chrono-timeline-ribbon {
+  display: none !important;
+}
+
+#app:not(.guided-mode) #scripture-dock {
+  top: 96px;
+}
+
+#app:not(.guided-mode) #compact-subtitle-bar {
+  top: 96px;
+}
+
+.chrono-now-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.35);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chrono-now-pill:hover {
+  border-color: #fde047;
+  background: rgba(180, 83, 9, 0.55);
+}
+
+.chrono-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fde047;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.chrono-now-pill strong {
+  font-size: 11.5px;
+  color: #fffbeb;
+}
+
+.chrono-steps-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chrono-steps-track::-webkit-scrollbar {
+  display: none;
+}
+
+.chrono-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 38, 0.85);
+  color: #cbd5e1;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.chrono-step-btn:hover {
+  border-color: var(--gold-soft);
+  color: #fffbeb;
+}
+
+.chrono-step-btn .cs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.chrono-step-btn .cs-era {
+  font-size: 10px;
+  color: #7dd3fc;
+}
+
+.chrono-step-btn.active {
+  background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+  border-color: #fde047;
+  color: #fffbeb;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+}
+
+.chrono-step-btn.active .cs-dot {
+  background: #fde047;
+  box-shadow: 0 0 6px #fde047;
+}
+
+.chrono-step-btn.active .cs-era {
+  color: #fef08a;
+}
+
+.chrono-globe-trigger {
+  margin-left: auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #38bdf8;
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.65) 0%, rgba(12, 74, 110, 0.85) 100%);
+  color: #f0f9ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chrono-globe-trigger:hover {
+  border-color: #fde047;
+  color: #fef9c3;
+}
+
+/* 3D 球面圆地球仪与时间线控件 */
+.globe-timeline-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.globe-tl-step {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 38, 0.85);
+  color: #cbd5e1;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.globe-tl-step strong {
+  font-size: 11.5px;
+  color: #f8fafc;
+}
+
+.globe-tl-step small {
+  font-size: 10px;
+  color: #7dd3fc;
+}
+
+.globe-tl-step.active {
+  border-color: #fde047;
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.65), rgba(69, 26, 3, 0.82));
+}
+
+.globe-tl-step.active small {
+  color: #fef08a;
+}
+
+.globe-controls-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tectonic-switch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tec-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(15, 27, 44, 0.88);
+  color: #bae6fd;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tec-btn.active {
+  background: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+  border-color: #fde047;
+  color: #fffbeb;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
+.globe-quick-rot-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-ghost-btn.active-spin {
+  border-color: #4ade80;
+  color: #bbf7d0;
+  background: rgba(21, 128, 61, 0.35);
+}
+
+.globe-stage-wrap {
+  position: relative;
+  background: #030710;
+  cursor: grab;
+  min-height: 360px;
+}
+
+.globe-stage-wrap:active {
+  cursor: grabbing;
+}
+
+.globe-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.globe-floating-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(11, 19, 32, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+@container app-viewport (max-width: 960px) {
+  .globe-timeline-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container app-viewport (max-width: 820px) {
+  .chrono-now-pill strong {
+    display: none;
+  }
+  .globe-timeline-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Google-Maps 同款右侧无极缩放导航条与太空圆地球悬浮控制栏 */
+#ge-zoom-dock {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-54%);
+  z-index: 38;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  background: rgba(12, 19, 31, 0.86);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+}
+
+.ge-preset-btn {
+  width: 58px;
+  padding: 4px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.82);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ge-preset-btn:hover {
+  border-color: #fde047;
+  color: #fef9c3;
+  background: rgba(120, 53, 15, 0.85);
+}
+
+.ge-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.ge-step-btn {
+  width: 30px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: rgba(30, 41, 59, 0.9);
+  color: #fde68a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ge-step-btn:hover {
+  background: rgba(146, 64, 14, 0.9);
+  color: #fffbeb;
+}
+
+#ge-zoom-slider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 112px;
+  cursor: pointer;
+  accent-color: #fbbf24;
+}
+
+#ge-globe-hud {
+  position: fixed;
+  top: 96px;
+  left: 55%;
+  transform: translateX(-50%);
+  z-index: 38;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(10, 18, 32, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+#ge-globe-hud.hidden {
+  display: none !important;
+}
+
+#app.in-globe-orbit #live-vision-banner {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+/* 一键跳过直达第 33 章专属琥珀金高亮按钮（桌面与手机全程可见） */
+.quick-ch33-btn {
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%) !important;
+  border: 1.5px solid #fde047 !important;
+  color: #fffbeb !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+}
+
+.quick-ch33-btn:hover {
+  filter: brightness(1.1);
+}
+
+.quick-ch33-btn.is-active-ch33 {
+  background: rgba(21, 128, 61, 0.55) !important;
+  border-color: #86efac !important;
+  color: #ecfdf5 !important;
+  box-shadow: none;
+}
+
+.jump-ch33-pill {
+  margin-left: auto;
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.92) 0%, rgba(120, 53, 15, 0.95) 100%) !important;
+  border-color: #fde047 !important;
+  color: #fffbeb !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+}
+
+.jump-ch33-pill + .ribbon-inscribed-pill {
+  margin-left: 8px;
+}
+
+.intro-top-actions,
+.intro-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intro-ch33-btn {
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%) !important;
+  border-color: #fde047 !important;
+  color: #fffbeb !important;
+}
+
+@container app-viewport (max-width: 820px) {
+  .quick-ch33-btn {
+    padding: 4px 8px !important;
+    min-height: 32px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+.ge-globe-tip {
+  font-size: 11.5px;
+  color: #bae6fd;
+  font-weight: 600;
+}
+
+.ge-globe-chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  background: rgba(30, 41, 59, 0.9);
+  color: #fef08a;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ge-globe-chip.primary {
+  background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+  border-color: #fde047;
+  color: #fffbeb;
+}
+
+@container app-viewport (max-width: 820px) {
+  #ge-zoom-dock {
+    right: 8px;
+    top: auto;
+    bottom: 152px;
+    transform: none;
+    padding: 5px 4px;
+  }
+  #ge-zoom-slider {
+    height: 76px;
+  }
+  #ge-globe-hud {
+    left: 50%;
+    width: 92cqw;
+    border-radius: 14px;
+  }
+}
+
+/* Full-book story navigation reuses the existing chapter directory. */
+.ch-card-time { color: #c4c9d0; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+.quiz-opt-btn { min-height: 44px; }
+.quiz-opt-btn:focus-visible, .ch-card-btn:focus-visible, .step-pill-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+
+
+/* 桌面非触屏设备自动隐藏虚拟摇杆（消除桌面左下方无效干扰控件） */
+@media (hover: hover) and (pointer: fine) {
+  #virtual-joystick,
+  .virtual-joystick {
+    display: none !important;
+  }
+}
+

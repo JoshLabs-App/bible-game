@@ -1,0 +1,40 @@
+# 可再生构建外置到 /Users/you/Desktop/APP/TEMP/BibleGame-TEMP/，孤本图库 artifacts 外置到 ../01圣经游戏-本机留存/artifacts（通过相对软链挂回）
+# 注意：软链目录严禁加尾部 "/"，确保 Git 同时忽略真实目录与符号链接
+artifacts
+dist
+dist-ch33
+.wrangler
+.worktrees
+.cache
+node_modules
+
+# 根目录离线单文件与实机预览视频/启动包（本地完整保留，不入 Git 库，保持仓库轻量 <50MB）
+点击直接试玩.html
+全本圣经离线版.html
+*.mp4
+*.app
+
+# 已发布至 R2 的大体积媒体源文件、Godot 二进制缓存与历史截图归档包（本地保留）
+public/newtestament/audio
+public/video
+public/assets/cinema_slice
+godot_3d/.godot
+godot_3d/assets
+docs/releases
+docs/bible-library-*
+docs/asset-generation-*
+
+# 环境与临时文件
+.dev.vars
+.env.local
+.env.*.local
+*.log
+*.tmp
+.*.tmp
+.*.offline.tmp
+.DS_Store
+tsconfig.tsbuildinfo
+
+# 定时任务产物（每晚速度体检等）不进库，保持 git status 干净（AI 友好架构治理）
+docs/perf/nightly
+docs/perf/runs

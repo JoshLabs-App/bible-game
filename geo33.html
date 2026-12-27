@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b111a" />
+    <title>创世记 33 章 · 真实地理沙盘（2.5D 等轴测）</title>
+  </head>
+  <body>
+    <div class="g-app">
+      <header class="g-top">
+        <a class="g-back" href="./index.html">‹ 返回主沙盘</a>
+        <div class="g-title">
+          <b>创世记 33 章 · 真实地理沙盘</b>
+          <span>约旦河东平原 → 疏割 → 示剑 · 45° 等轴测 · 数据来自「看到·圣经世界」考据卡带</span>
+        </div>
+        <div class="g-top-spacer"></div>
+        <div class="g-badge">真实地理数据已接入 · <b>5 地点 / 3 路线 / 5 幕</b></div>
+      </header>
+
+      <div class="g-main">
+        <div class="g-stage">
+          <canvas id="geo-canvas"></canvas>
+          <div class="g-hint">
+            <b>操作</b>：点画布上的地标石碑查看考据 · 点右侧幕次切换剧情机位。<br />
+            蓝线为约旦河/雅博河，金线为雅各路线，虚线为以扫南归西珥。
+          </div>
+        </div>
+
+        <aside class="g-side">
+          <div class="g-side-scroll">
+            <div class="g-acts" id="g-acts"></div>
+            <div class="g-act-title" id="g-act-title"></div>
+            <div class="g-act-verse" id="g-act-verse"></div>
+            <div class="g-act-tag" id="g-act-tag"></div>
+            <div class="g-interactive" id="g-interactive"></div>
+
+            <div class="g-section-label">真实地理坐标 · 海拔 · 考古确定性</div>
+            <div id="g-sites"></div>
+
+            <div class="g-section-label">考据卡 · 点击地标联动</div>
+            <div id="g-cards"></div>
+          </div>
+          <div class="g-toggles">
+            <button class="g-toggle on" id="g-toggle-routes">古道路线</button>
+            <button class="g-toggle" id="g-toggle-elev">海拔分层着色</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/geo33/geo33App.ts"></script>
+  </body>
+</html>

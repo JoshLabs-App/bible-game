@@ -1,0 +1,199 @@
+/* 圣经真实地理沙盘 · 通用样式（全部引用单一真源 tokens.css，零野生色值） */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: "PingFang SC", "Heiti SC", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.a-app { display: flex; flex-direction: column; height: 100vh; }
+
+.a-top {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 18px;
+  background: var(--panel-dark);
+  border-bottom: 1px solid var(--bronze-border-soft);
+  flex: 0 0 auto;
+}
+.a-back {
+  background: transparent; border: 1px solid var(--bronze-border-soft);
+  color: var(--gold-soft); border-radius: 8px; padding: 7px 12px;
+  font-size: 13px; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.a-back:hover { background: var(--gold-glow); }
+.a-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.a-title b { font-size: 16px; color: var(--gold-soft); font-weight: 500; }
+.a-title span { font-size: 11px; color: var(--text-muted); }
+.a-title #a-era { font-size: 10px; color: var(--ch33-terracotta); }
+.a-top-spacer { flex: 1; }
+.a-chapter {
+  background: var(--panel-inner); color: var(--text-main);
+  border: 1px solid var(--bronze-border-soft); border-radius: 8px;
+  padding: 7px 10px; font-size: 13px; max-width: 280px; cursor: pointer;
+}
+.a-badge {
+  font-size: 11px; color: var(--text-muted);
+  border: 1px solid var(--bronze-border-soft); border-radius: 8px;
+  padding: 6px 10px; white-space: nowrap;
+}
+.a-badge b { color: var(--ch33-gold-bright); font-weight: 500; }
+
+.a-main { display: flex; flex: 1; min-height: 0; }
+
+.a-stage {
+  position: relative; flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+}
+/* 真 3D 地形地图面板：与沙盘共用同一份高程数据 */
+.a-map3d {
+  position: relative; flex: 0 0 40%; min-height: 190px;
+  border-bottom: 1px solid var(--bronze-border-soft);
+  overflow: hidden;
+}
+.a-map3d.collapsed { flex: 0 0 0; min-height: 0; border-bottom: none; }
+#a-map3d { display: block; width: 100%; height: 100%; }
+.a-map3d-tag {
+  position: absolute; left: 12px; top: 10px;
+  font-size: 11px; color: var(--ch33-gold-bright);
+  background: var(--ch33-scrim); border: 1px solid var(--bronze-border-soft);
+  border-radius: 6px; padding: 4px 9px; pointer-events: none;
+}
+.a-map3d-hint {
+  position: absolute; right: 12px; bottom: 10px;
+  font-size: 10px; color: var(--text-muted);
+  background: var(--ch33-scrim); border: 1px solid var(--bronze-border-soft);
+  border-radius: 6px; padding: 4px 9px; pointer-events: none;
+}
+.a-sandbox { position: relative; flex: 1; min-height: 0; }
+#atlas-canvas { display: block; width: 100%; height: 100%; }
+
+.a-hint {
+  position: absolute; left: 14px; bottom: 14px;
+  background: var(--ch33-scrim); border: 1px solid var(--bronze-border-soft);
+  border-radius: 8px; padding: 9px 12px; font-size: 11px; line-height: 1.65;
+  color: var(--text-muted); max-width: 380px; pointer-events: none;
+}
+.a-hint b { color: var(--gold-soft); }
+
+.a-idea {
+  position: absolute; left: 14px; top: 14px; right: 14px;
+  background: var(--ch33-scrim); border: 1px solid var(--bronze-border-soft);
+  border-left: 3px solid var(--ch33-gold);
+  border-radius: 8px; padding: 10px 14px; font-size: 12px; line-height: 1.7;
+  color: var(--ch33-parchment-muted);
+}
+.a-idea b { color: var(--ch33-gold-bright); font-weight: 500; }
+
+.a-side {
+  width: 380px; flex: 0 0 380px;
+  background: var(--panel-dark); border-left: 1px solid var(--bronze-border-soft);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.a-side-scroll { flex: 1; overflow-y: auto; padding: 14px; }
+
+.a-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.a-act {
+  background: var(--panel-inner); border: 1px solid var(--bronze-border-soft);
+  color: var(--text-muted); border-radius: 7px; padding: 6px 11px;
+  font-size: 12px; cursor: pointer;
+}
+.a-act:hover { color: var(--text-main); border-color: var(--ch33-gold-line); }
+.a-act.active {
+  background: var(--ch33-gold-tint); color: var(--ch33-gold-bright);
+  border-color: var(--ch33-gold-line);
+}
+
+.a-act-title { font-size: 14px; color: var(--ch33-gold-bright); font-weight: 500; line-height: 1.5; }
+.a-act-verse { font-size: 11px; color: var(--ch33-gold); margin-top: 4px; }
+.a-act-tag { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-top: 8px; }
+
+.a-interactive {
+  margin-top: 10px; padding: 9px 11px;
+  background: var(--ch33-sage-tint); border: 1px solid var(--ch33-sage-line);
+  border-radius: 8px; font-size: 11px; line-height: 1.6;
+  color: var(--ch33-sage);
+}
+.a-interactive b { display: block; color: var(--ch33-gold-bright); font-weight: 500; margin-bottom: 3px; }
+
+.a-section-label {
+  font-size: 11px; color: var(--ch33-gold); margin: 18px 0 8px;
+  padding-bottom: 5px; border-bottom: 1px solid var(--bronze-border-soft);
+  letter-spacing: 0.04em;
+}
+
+.a-site {
+  background: var(--panel-inner); border: 1px solid var(--bronze-border-soft);
+  border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+}
+.a-site:hover { border-color: var(--ch33-gold-line); }
+.a-site.selected { border-color: var(--ch33-gold); background: var(--ch33-gold-tint); }
+.a-site-head { display: flex; align-items: center; gap: 7px; }
+.a-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.a-site-name { font-size: 13px; color: var(--text-main); flex: 1; line-height: 1.4; }
+.a-cert { font-size: 10px; border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+.a-site-meta {
+  display: flex; gap: 12px; font-size: 11px; color: var(--text-subtle);
+  margin: 6px 0 0 15px;
+}
+.a-site-meta em { color: var(--ch33-gold-bright); font-style: normal; }
+.a-site-detail {
+  font-size: 11px; color: var(--text-muted); line-height: 1.75;
+  margin: 8px 0 0 15px; display: none;
+}
+.a-site.selected .a-site-detail { display: block; }
+.a-site-anchor {
+  margin-top: 6px; padding-top: 6px; font-size: 10px;
+  color: var(--ch33-parchment-muted); border-top: 1px dashed var(--bronze-border-soft);
+}
+
+.a-card {
+  background: var(--panel-inner); border: 1px solid var(--bronze-border-soft);
+  border-radius: 9px; padding: 11px 13px; margin-bottom: 8px;
+}
+.a-card-cat { font-size: 10px; color: var(--ch33-gold); }
+.a-card-title { font-size: 13px; color: var(--text-main); margin-top: 5px; line-height: 1.5; }
+/* 希伯来文：需显式指定 Hebrew 字型，否则中文系统字体缺字会显示方块 */
+.a-card-heb {
+  font-size: 17px; color: var(--ch33-gold-bright); margin-top: 7px;
+  direction: rtl; text-align: right; unicode-bidi: isolate;
+  font-family: "Noto Sans Hebrew", "SF Hebrew", "SBL Hebrew", "Ezra SIL",
+    "Arial Hebrew", "Times New Roman", serif;
+}
+.a-card-trans { font-size: 10px; color: var(--text-subtle); text-align: right; margin-top: 2px; }
+.a-card-insight { font-size: 11px; color: var(--text-muted); line-height: 1.75; margin-top: 7px; }
+.a-card-ref { font-size: 10px; color: var(--ch33-parchment-muted); margin-top: 7px; }
+
+.a-verse-item {
+  background: var(--ch33-parchment-card); border-radius: 8px;
+  padding: 9px 12px; margin-bottom: 7px;
+}
+.a-verse-item b { display: block; font-size: 11px; color: var(--ch33-terracotta); margin-bottom: 4px; }
+.a-verse-item span { font-size: 12px; color: var(--ch33-parchment-ink); line-height: 1.75; }
+
+.a-toggles {
+  flex: 0 0 auto; display: flex; gap: 8px; align-items: center;
+  padding: 10px 14px; border-top: 1px solid var(--bronze-border-soft);
+  background: var(--panel-dark);
+}
+.a-toggle {
+  background: var(--panel-inner); border: 1px solid var(--bronze-border-soft);
+  color: var(--text-muted); border-radius: 7px; padding: 6px 11px;
+  font-size: 12px; cursor: pointer;
+}
+.a-toggle.on { background: var(--ch33-gold-tint); color: var(--ch33-gold-bright); border-color: var(--ch33-gold-line); }
+.a-play {
+  background: var(--ch33-gold-tint); border: 1px solid var(--ch33-gold-line);
+  color: var(--ch33-gold-bright); border-radius: 7px; padding: 6px 12px;
+  font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.a-play.on { background: var(--ch33-gold); color: var(--bg-obsidian); }
+.a-progress { flex: 1; min-width: 60px; accent-color: var(--ch33-gold); }
+
+@media (max-width: 900px) {
+  .a-main { flex-direction: column; }
+  .a-side { width: 100%; flex: 1 1 auto; border-left: none; border-top: 1px solid var(--bronze-border-soft); }
+  .a-top { flex-wrap: wrap; }
+  .a-badge { display: none; }
+}

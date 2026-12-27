@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 壳的颜色令牌：取自游戏主题（夜色底、羊皮纸、古铜金）加暗绿图标底。别处不写色值。 -->
+<resources>
+    <color name="shell_night">#111923</color>
+    <color name="shell_green_deep">#1F3D2C</color>
+    <color name="shell_parchment">#F8EFD9</color>
+    <color name="shell_ink">#F8F0DF</color>
+    <color name="shell_ink_muted">#BDB8AC</color>
+    <color name="shell_gold">#E5BD73</color>
+</resources>

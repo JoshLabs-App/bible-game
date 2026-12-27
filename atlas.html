@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b111a" />
+    <title>圣经真实地理沙盘 · 2.5D 等轴测</title>
+  </head>
+  <body>
+    <div class="a-app">
+      <header class="a-top">
+        <a class="a-back" href="./index.html">‹ 返回主沙盘</a>
+        <div class="a-title">
+          <b id="a-title">圣经真实地理沙盘</b>
+          <span id="a-sub">加载中…</span>
+          <span id="a-era"></span>
+        </div>
+        <div class="a-top-spacer"></div>
+        <select class="a-chapter" id="a-chapter" aria-label="选择章节"></select>
+        <button class="a-toggle on" id="a-toggle-3d">3D 真地图</button>
+        <div class="a-badge" id="a-badge"></div>
+      </header>
+
+      <div class="a-main">
+        <div class="a-stage">
+          <div class="a-map3d" id="a-map3d-wrap">
+            <canvas id="a-map3d"></canvas>
+            <div class="a-map3d-tag">真实 3D 地形地图 · 与下方沙盘共用同一份高程数据</div>
+            <div class="a-map3d-hint">拖动平移 · 滚轮缩放 · 点标记联动沙盘</div>
+          </div>
+          <div class="a-sandbox">
+            <canvas id="atlas-canvas"></canvas>
+            <div class="a-idea" id="a-idea"></div>
+            <div class="a-hint">
+              <b>操作</b>：点画布上的地标石碑查看考据 · 点右侧幕次切换剧情机位。<br />
+              金线为章节主线，虚线为支线；开启「海拔分层着色」可看到真实高程落差。
+            </div>
+          </div>
+        </div>
+
+        <aside class="a-side">
+          <div class="a-side-scroll">
+            <div class="a-acts" id="a-acts"></div>
+            <div class="a-act-title" id="a-act-title"></div>
+            <div class="a-act-verse" id="a-act-verse"></div>
+            <div class="a-act-tag" id="a-act-tag"></div>
+            <div class="a-interactive" id="a-interactive"></div>
+
+            <div class="a-section-label">真实地理坐标 · 海拔 · 考古确定性</div>
+            <div id="a-sites"></div>
+
+            <div class="a-section-label">本章经文</div>
+            <div id="a-verse"></div>
+
+            <div class="a-section-label">考据卡 · 点击地标联动</div>
+            <div id="a-cards"></div>
+          </div>
+          <div class="a-toggles">
+            <button class="a-toggle on" id="a-toggle-routes">古道路线</button>
+            <button class="a-toggle" id="a-toggle-elev">海拔分层着色</button>
+            <button class="a-play" id="a-play">▶ 朗读本章经文</button>
+            <input class="a-progress" id="a-progress" type="range" min="0" max="100" value="0" />
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/geoAtlas/geoAtlasApp.ts"></script>
+  </body>
+</html>

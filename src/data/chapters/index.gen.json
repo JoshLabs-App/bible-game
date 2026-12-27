@@ -1,0 +1,876 @@
+{
+  "note": "由 scripts/gen-chapter-index.mjs 自动生成，勿手改",
+  "chapters": [
+    {
+      "id": 0,
+      "file": "dev/gen00",
+      "dev": true,
+      "title": "开发假章",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        3
+      ],
+      "acts": [
+        {
+          "id": "tap",
+          "template": "dev-tap",
+          "verses": [
+            1
+          ],
+          "mustMove": [],
+          "minSec": 0.5,
+          "uiAct": null
+        },
+        {
+          "id": "walk",
+          "template": "dev-walk",
+          "verses": [
+            2
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-sheep-1",
+            "flock-cattle-2"
+          ],
+          "minSec": 6,
+          "uiAct": null
+        },
+        {
+          "id": "gallery",
+          "template": "dev-walk",
+          "verses": [
+            3
+          ],
+          "mustMove": [
+            "walker",
+            "gal-lot-0",
+            "gal-clansman-1",
+            "gal-sheep-2",
+            "gal-cattle-3",
+            "gal-citizen_woman-4",
+            "gal-citizen_mid-5",
+            "gal-citizen_old-6",
+            "gal-citizen_youth-7",
+            "gal-child-8",
+            "gal-villager-9",
+            "gal-egypt_servant-10",
+            "gal-elder_servant-11",
+            "gal-egypt_man-12",
+            "gal-egypt_woman-13",
+            "gal-egypt_child-14",
+            "gal-isaac_adult-15",
+            "gal-isaac_boy-16",
+            "gal-jacob_adult-17",
+            "gal-esau-18",
+            "gal-benjamin-19",
+            "gal-ephraim-20",
+            "gal-hagar-21",
+            "gal-ahuzzath-22",
+            "gal-adam-23",
+            "gal-eve-24",
+            "gal-lamb-25",
+            "gal-donkey-26",
+            "gal-donkey_loaded-27",
+            "gal-camel-28",
+            "gal-camel_loaded-29",
+            "gal-deer-30"
+          ],
+          "minSec": 6,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 13,
+      "file": "gen13",
+      "dev": false,
+      "title": "让出与举目",
+      "runtime": "shell",
+      "region": "canaan",
+      "verseRange": [
+        8,
+        17
+      ],
+      "acts": [
+        {
+          "id": "give",
+          "template": "D",
+          "verses": [
+            8,
+            9
+          ],
+          "mustMove": [],
+          "minSec": 8.4,
+          "uiAct": 3
+        },
+        {
+          "id": "look",
+          "template": "I",
+          "verses": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "mustMove": [
+            "lot",
+            "lot-sheep-0",
+            "lot-cattle-4",
+            "lot-clansman-6"
+          ],
+          "minSec": 25,
+          "uiAct": 4
+        },
+        {
+          "id": "quad",
+          "template": "I",
+          "verses": [
+            14,
+            15
+          ],
+          "mustMove": [],
+          "minSec": 5,
+          "uiAct": 5
+        },
+        {
+          "id": "dust",
+          "template": "I",
+          "verses": [
+            16
+          ],
+          "mustMove": [],
+          "minSec": 4.2,
+          "uiAct": 5
+        },
+        {
+          "id": "walk",
+          "template": "A",
+          "verses": [
+            17
+          ],
+          "mustMove": [
+            "abram"
+          ],
+          "minSec": 44,
+          "uiAct": 5
+        }
+      ],
+      "page": {
+        "url": "/ch13.html",
+        "canvas": "#ch13-canvas",
+        "button": "#ch13-hint-btn",
+        "actParam": true
+      },
+      "legacy": null
+    },
+    {
+      "id": 91,
+      "file": "dev/gen91",
+      "dev": true,
+      "title": "开发假章：模板 A 自检",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        15
+      ],
+      "acts": [
+        {
+          "id": "along",
+          "template": "A",
+          "verses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 6,
+          "uiAct": null
+        },
+        {
+          "id": "tap",
+          "template": "A",
+          "verses": [
+            5,
+            6,
+            7
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "days",
+          "template": "A",
+          "verses": [
+            8,
+            9,
+            10
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 8,
+          "uiAct": null
+        },
+        {
+          "id": "resist",
+          "template": "A",
+          "verses": [
+            11,
+            12
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "blocked",
+          "template": "A",
+          "verses": [
+            13,
+            14
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "lines",
+          "template": "A",
+          "verses": [
+            15
+          ],
+          "mustMove": [
+            "walker",
+            "flock-sheep-0",
+            "flock-cattle-1"
+          ],
+          "minSec": 5,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 93,
+      "file": "dev/gen93",
+      "dev": true,
+      "title": "开发假章 C：建造与立记",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        20
+      ],
+      "acts": [
+        {
+          "id": "altar-carry",
+          "template": "C",
+          "verses": [
+            1,
+            2
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "altar-hold",
+          "template": "C",
+          "verses": [
+            3
+          ],
+          "mustMove": [
+            "b1",
+            "b2"
+          ],
+          "minSec": 2,
+          "uiAct": null
+        },
+        {
+          "id": "pillar-oil",
+          "template": "C",
+          "verses": [
+            4,
+            5,
+            6
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "pillar-pour",
+          "template": "C",
+          "verses": [
+            7,
+            8
+          ],
+          "mustMove": [],
+          "minSec": 0.4,
+          "uiAct": null
+        },
+        {
+          "id": "heap-hold",
+          "template": "C",
+          "verses": [
+            9,
+            10,
+            11
+          ],
+          "mustMove": [
+            "b1",
+            "b2"
+          ],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "well-scrub",
+          "template": "C",
+          "verses": [
+            12,
+            13,
+            14
+          ],
+          "mustMove": [],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "tower-bricks",
+          "template": "C",
+          "verses": [
+            15,
+            16
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "ark-build",
+          "template": "C",
+          "verses": [
+            17,
+            18,
+            19
+          ],
+          "mustMove": [],
+          "minSec": 6,
+          "uiAct": null
+        },
+        {
+          "id": "tent-walk",
+          "template": "C",
+          "verses": [
+            20
+          ],
+          "mustMove": [
+            "walker"
+          ],
+          "minSec": 3,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 94,
+      "file": "dev/gen94",
+      "dev": true,
+      "title": "开发假章（模板 D）",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        17
+      ],
+      "acts": [
+        {
+          "id": "give",
+          "template": "D",
+          "verses": [
+            1,
+            2
+          ],
+          "mustMove": [],
+          "minSec": 5,
+          "uiAct": null
+        },
+        {
+          "id": "hold",
+          "template": "D",
+          "verses": [
+            3,
+            4,
+            5
+          ],
+          "mustMove": [],
+          "minSec": 3.3,
+          "uiAct": null
+        },
+        {
+          "id": "lead",
+          "template": "D",
+          "verses": [
+            6,
+            7,
+            8
+          ],
+          "mustMove": [
+            "adam",
+            "flock-sheep-0",
+            "flock-sheep-1"
+          ],
+          "minSec": 5,
+          "uiAct": null
+        },
+        {
+          "id": "tap",
+          "template": "D",
+          "verses": [
+            9,
+            10
+          ],
+          "mustMove": [
+            "maid",
+            "shepherd",
+            "cowherd",
+            "flockA-sheep-0",
+            "flockA-sheep-1",
+            "herdB-cattle-0"
+          ],
+          "minSec": 5,
+          "uiAct": null
+        },
+        {
+          "id": "carry",
+          "template": "D",
+          "verses": [
+            11,
+            12
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "rings",
+          "template": "D",
+          "verses": [
+            13,
+            14
+          ],
+          "mustMove": [
+            "ka",
+            "kb"
+          ],
+          "minSec": 5,
+          "uiAct": null
+        },
+        {
+          "id": "limit",
+          "template": "D",
+          "verses": [
+            15,
+            16,
+            17
+          ],
+          "mustMove": [
+            "friend",
+            "walker"
+          ],
+          "minSec": 4,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 95,
+      "file": "dev/gen95",
+      "dev": true,
+      "title": "开发假章：梦与举目",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        17
+      ],
+      "acts": [
+        {
+          "id": "sky",
+          "template": "I",
+          "verses": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "mustMove": [],
+          "minSec": 10,
+          "uiAct": null
+        },
+        {
+          "id": "ladder",
+          "template": "I",
+          "verses": [
+            6,
+            7,
+            8
+          ],
+          "mustMove": [],
+          "minSec": 9,
+          "uiAct": null
+        },
+        {
+          "id": "frame",
+          "template": "I",
+          "verses": [
+            9,
+            10,
+            11
+          ],
+          "mustMove": [],
+          "minSec": 6,
+          "uiAct": null
+        },
+        {
+          "id": "gaze",
+          "template": "I",
+          "verses": [
+            12
+          ],
+          "mustMove": [],
+          "minSec": 8,
+          "uiAct": null
+        },
+        {
+          "id": "days",
+          "template": "I",
+          "verses": [
+            13,
+            14,
+            15
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        },
+        {
+          "id": "listen",
+          "template": "I",
+          "verses": [
+            16,
+            17
+          ],
+          "mustMove": [],
+          "minSec": 4,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 98,
+      "file": "dev/gen98",
+      "dev": true,
+      "title": "开发假章（模板 H）",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        18
+      ],
+      "acts": [
+        {
+          "id": "lines",
+          "template": "H",
+          "verses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "mustMove": [],
+          "minSec": 8,
+          "uiAct": null
+        },
+        {
+          "id": "tiles",
+          "template": "H",
+          "verses": [
+            5,
+            6,
+            7
+          ],
+          "mustMove": [],
+          "minSec": 2.5,
+          "uiAct": null
+        },
+        {
+          "id": "chain",
+          "template": "H",
+          "verses": [
+            8,
+            9,
+            10
+          ],
+          "mustMove": [],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "rename",
+          "template": "H",
+          "verses": [
+            11,
+            12,
+            13
+          ],
+          "mustMove": [],
+          "minSec": 6.5,
+          "uiAct": null
+        },
+        {
+          "id": "call",
+          "template": "H",
+          "verses": [
+            14,
+            15,
+            16
+          ],
+          "mustMove": [],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "name",
+          "template": "H",
+          "verses": [
+            17,
+            18
+          ],
+          "mustMove": [],
+          "minSec": 0.8,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 99,
+      "file": "dev/gen99",
+      "dev": true,
+      "title": "开发假章（模板 E）",
+      "runtime": "shell",
+      "region": "dev",
+      "verseRange": [
+        1,
+        15
+      ],
+      "acts": [
+        {
+          "id": "sky",
+          "template": "E",
+          "verses": [
+            1,
+            2
+          ],
+          "mustMove": [],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "grain",
+          "template": "E",
+          "verses": [
+            3
+          ],
+          "mustMove": [],
+          "minSec": 1.5,
+          "uiAct": null
+        },
+        {
+          "id": "lambs",
+          "template": "E",
+          "verses": [
+            4
+          ],
+          "mustMove": [
+            "l0",
+            "l1",
+            "l2"
+          ],
+          "minSec": 1,
+          "uiAct": null
+        },
+        {
+          "id": "branches",
+          "template": "E",
+          "verses": [
+            5
+          ],
+          "mustMove": [],
+          "minSec": 1,
+          "uiAct": null
+        },
+        {
+          "id": "weigh",
+          "template": "E",
+          "verses": [
+            6,
+            7
+          ],
+          "mustMove": [],
+          "minSec": 2,
+          "uiAct": null
+        },
+        {
+          "id": "descend",
+          "template": "E",
+          "verses": [
+            8,
+            9,
+            10
+          ],
+          "mustMove": [],
+          "minSec": 3,
+          "uiAct": null
+        },
+        {
+          "id": "roll",
+          "template": "E",
+          "verses": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "mustMove": [
+            "a0",
+            "a1",
+            "a2",
+            "b0",
+            "b1",
+            "c0",
+            "c1"
+          ],
+          "minSec": 5,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    },
+    {
+      "id": 100,
+      "file": "dev/gen100",
+      "dev": true,
+      "title": "开发假章 · 埃及地面",
+      "runtime": "shell",
+      "region": "egypt",
+      "verseRange": [
+        1,
+        6
+      ],
+      "acts": [
+        {
+          "id": "m10",
+          "template": "dev-tap",
+          "verses": [
+            1
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        },
+        {
+          "id": "m03",
+          "template": "dev-tap",
+          "verses": [
+            2
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        },
+        {
+          "id": "m01",
+          "template": "dev-tap",
+          "verses": [
+            3
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        },
+        {
+          "id": "g10",
+          "template": "dev-tap",
+          "verses": [
+            4
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        },
+        {
+          "id": "g03",
+          "template": "dev-tap",
+          "verses": [
+            5
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        },
+        {
+          "id": "g01",
+          "template": "dev-tap",
+          "verses": [
+            6
+          ],
+          "mustMove": [],
+          "minSec": 0.3,
+          "uiAct": null
+        }
+      ],
+      "page": null,
+      "legacy": null
+    }
+  ]
+}

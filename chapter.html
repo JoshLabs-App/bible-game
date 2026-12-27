@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#111923" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:," />
+    <!-- 按 ?ch= 给这一章所在区域的地面图插预载（构建 / 开发服时由 scripts/viteChapterPreload.mjs 生成，见 docs/SHELL.md） -->
+    <!--chapter-preload-->
+    <title>创世记 · 章节</title>
+  </head>
+  <!-- 所有外壳章的唯一线上入口（B0-6a）：chapter.html?ch=N[&act=K][&verse=V][&qa=1]。章数据与模板按章动态载入，旧页面章跳它的现有入口。页面标记与第 13 章页同一套（类名沿用 ch13- 前缀）。 -->
+  <body>
+    <main id="ch13-root" class="ch13-root shell-page" aria-label="创世记章节">
+      <canvas id="ch13-canvas" class="ch13-canvas"></canvas>
+
+      <header class="ch13-top" aria-label="章节">
+        <span class="ch13-top-kicker" id="ch13-kicker">创世记</span>
+        <strong class="ch13-top-title" id="ch13-act-title"></strong>
+      </header>
+
+      <!-- 顶栏右侧一排小图标（声音、经文等放这里）；全景、目录由共用换章组件（src/ui/chapterNav）放进来，embed=1 时不放 -->
+      <div class="shell-actions" id="shell-actions"></div>
+
+      <section class="ch13-bottom" aria-label="经文与操作">
+        <article class="ch13-card hidden" id="ch13-card" role="button" tabindex="0" aria-label="经文卡，点一下展开或收起">
+          <div class="ch13-card-list" id="ch13-card-list"></div>
+        </article>
+        <div class="ch13-hint hidden" id="ch13-hint" role="status" aria-live="polite">
+          <span class="ch13-hint-text" id="ch13-hint-text"></span>
+          <span class="ch13-chips hidden" id="ch13-chips"></span>
+          <button type="button" class="ch13-btn hidden" id="ch13-hint-btn"></button>
+        </div>
+        <div class="ch13-closing hidden" id="ch13-closing">
+          <span class="ch13-hint-text" id="ch13-closing-text"></span>
+          <button type="button" class="ch13-btn" id="ch13-restart-btn">再玩一次</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/ui/shell/chapterMain.ts"></script>
+  </body>
+</html>

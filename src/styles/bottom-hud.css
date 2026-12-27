@@ -1,0 +1,434 @@
+/* ================= 底部三栏式控制台 ================= */
+#bottom-hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 168px;
+  z-index: 26;
+  display: grid;
+  grid-template-columns: 310px 1fr 242px;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+}
+
+.hud-left {
+  background: var(--panel-inner);
+  border: 1px solid rgba(184, 137, 62, 0.35);
+  border-radius: 8px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.site-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.site-region-tag {
+  font-size: 10px;
+  color: #7dd3fc;
+}
+
+#hud-site-name {
+  font-size: 14.5px;
+  color: #fef3c7;
+}
+
+.site-sub {
+  font-size: 10.5px;
+  color: var(--gold-soft);
+}
+
+.mini-gold-btn {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(146, 64, 14, 0.55);
+  color: #fef3c7;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mini-gold-btn:hover {
+  background: rgba(180, 83, 9, 0.8);
+}
+
+.site-geo-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.journey-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  padding-top: 2px;
+}
+
+.journey-chips-row::-webkit-scrollbar {
+  height: 0;
+}
+
+.journey-chip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.journey-chip.active {
+  background: rgba(180, 83, 9, 0.55);
+  border-color: #fbbf24;
+  color: #fef9c3;
+}
+
+.hud-center {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.insight-pane,
+.checkpoint-pane {
+  background: var(--panel-inner);
+  border: 1px solid rgba(184, 137, 62, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.checkpoint-pane.pending-glow {
+  border-color: #fde047;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.28), inset 0 0 14px rgba(245, 158, 11, 0.16);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gold-soft);
+  margin-bottom: 4px;
+}
+
+.insight-tag {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 10.5px;
+}
+
+.insight-title,
+.cp-title {
+  font-size: 13px;
+  color: #fef3c7;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.insight-body {
+  font-size: 12px;
+  line-height: 1.52;
+  color: #dbe4ef;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cp-prompt {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cp-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 创世记 33 疏割护牧：让地图与队伍状态成为行动主视图 */
+#app.succoth-escort-active #scripture-dock {
+  height: 46px;
+  bottom: auto;
+}
+
+#app.succoth-escort-active #scripture-dock .audio-player-box,
+#app.succoth-escort-active #scripture-dock #verse-list {
+  display: none;
+}
+
+#app.succoth-escort-active #live-vision-banner {
+  display: none !important;
+}
+
+#app.succoth-escort-active.succoth-scripture-open #scripture-dock {
+  top: 60px;
+  bottom: 176px;
+  height: auto;
+  z-index: 60;
+}
+
+#app.succoth-escort-active.succoth-scripture-open #scripture-dock .audio-player-box {
+  display: flex;
+}
+
+#app.succoth-escort-active.succoth-scripture-open #scripture-dock #verse-list {
+  display: flex;
+}
+
+#app.succoth-escort-active .virtual-joystick,
+#app.succoth-escort-active .hud-left,
+#app.succoth-escort-active .hud-right,
+#app.succoth-escort-active #hud-study-pane,
+#app.succoth-escort-active #hud-checkpoint-pane > .pane-header,
+#app.succoth-escort-active #hud-cp-title,
+#app.succoth-escort-active #hud-cp-prompt {
+  display: none !important;
+}
+
+#app.succoth-escort-active #bottom-hud {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: 12px;
+  width: min(640px, calc(100cqw - 32px));
+  height: auto;
+  min-height: 0;
+  padding: 8px 10px;
+  display: block;
+  transform: translateX(-50%);
+}
+
+#app.succoth-escort-active #bottom-hud .hud-center,
+#app.succoth-escort-active #hud-checkpoint-pane,
+#app.succoth-escort-active #hud-cp-actions {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.succoth-escort-panel {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  color: #e2e8f0;
+}
+
+.succoth-escort-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.succoth-kicker {
+  color: #fcd34d;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.succoth-escort-heading > strong {
+  color: #fef3c7;
+  font-size: 13px;
+}
+
+.succoth-progress {
+  margin-left: auto;
+  color: #86efac;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.succoth-prompt {
+  margin: 0;
+  color: #dbe4ef;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.succoth-status-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.succoth-status-item {
+  display: inline-flex;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 1px solid rgba(148, 163, 184, 0.27);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.succoth-status-item b { color: #cbd5e1; font-weight: 600; }
+.succoth-status-item em { color: #fde68a; font-style: normal; }
+
+.succoth-verse {
+  margin: 0;
+  padding: 3px 7px;
+  border-left: 2px solid rgba(251, 191, 36, 0.68);
+  color: #fef3c7;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.succoth-verse b { color: #fbbf24; white-space: nowrap; }
+
+.succoth-actions,
+.succoth-action-row {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+}
+
+.succoth-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid rgba(251, 191, 36, 0.46);
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(120, 53, 15, 0.84), rgba(69, 36, 19, 0.9));
+  color: #fef3c7;
+  cursor: pointer;
+  text-align: left;
+}
+
+.succoth-choice-btn { flex: 1; min-width: 0; }
+.succoth-choice-btn strong { font-size: 11.5px; white-space: nowrap; }
+.succoth-choice-btn span { color: #d6d3d1; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.succoth-choice-btn kbd { margin-left: auto; color: #fde68a; font: 10px ui-monospace, monospace; }
+.succoth-choice-btn:hover { border-color: #fde047; background-color: rgba(180, 83, 9, 0.88); }
+.succoth-choice-btn.secondary { background: rgba(30, 41, 59, 0.92); }
+.succoth-choice-btn.primary { background: linear-gradient(180deg, #15803d, #14532d); border-color: #4ade80; }
+.succoth-choice-btn:focus-visible,
+.succoth-replay-btn:focus-visible,
+.mob-action-btn[data-succoth-action]:focus-visible { outline: 2px solid #fef3c7; outline-offset: -4px; }
+.succoth-replay-btn { min-height: 28px; padding: 4px 8px; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 6px; background: rgba(30, 41, 59, 0.9); color: #fde68a; font-size: 10px; cursor: pointer; }
+.succoth-complete-note { color: #86efac; font-size: 11px; padding: 3px 0; }
+.succoth-key-hint { color: #94a3b8; font-size: 9px; }
+
+.succoth-mobile-summary { flex: 1 1 100%; min-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: #fef3c7; font-size: 11px; }
+.succoth-mobile-summary span { color: #86efac; white-space: nowrap; }
+.succoth-mobile-summary small { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 3px 9px; color: #cbd5e1; font-size: 11px; line-height: 1.35; white-space: normal; }
+.succoth-mobile-summary small span { color: #cbd5e1; white-space: nowrap; }
+.succoth-mobile-summary .succoth-mobile-verse,
+.succoth-mobile-summary .succoth-mobile-prompt { display: block; color: #fef3c7; font-size: 12px; line-height: 1.4; }
+.succoth-mobile-summary .succoth-mobile-verse[hidden],
+.succoth-mobile-summary .succoth-mobile-prompt[hidden] { display: none; }
+.succoth-status-item[data-state='落后'] em { color: #fca5a5; }
+.succoth-choice-btn:disabled,
+.mob-action-btn:disabled { opacity: 0.72; cursor: default; }
+
+.primary-gold-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #fde047;
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+  color: #fffbeb;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary-gold-btn:hover {
+  background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+}
+
+.primary-gold-btn.done-btn {
+  background: rgba(21, 128, 61, 0.42);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.secondary-gold-btn {
+  padding: 6px 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(30, 41, 59, 0.9);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ghost-close-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.minimap-frame {
+  border: 1.5px solid var(--bronze-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #09111a;
+  cursor: crosshair;
+}
+
+.controls-microtip {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

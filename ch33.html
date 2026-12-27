@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#111923" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>创世记第 33 章 · 把祝福还回去</title>
+  </head>
+  <body>
+    <main id="ch33-root" class="ch33-root" aria-label="创世记第 33 章：把祝福还回去">
+      <canvas id="ch33-canvas" class="ch33-canvas"></canvas>
+
+      <header class="ch33-hud-top" aria-label="章节导航">
+        <div class="ch33-top-brand">
+          <span class="ch33-top-kicker">创世记 33 章</span>
+          <strong class="ch33-top-title" id="ch33-act-heading">毗努伊勒的清晨</strong>
+        </div>
+        <div class="ch33-top-actions">
+          <button type="button" class="nav-ib" id="btn-open-study" aria-haspopup="dialog" aria-label="经文 · 查到" title="经文 · 查到">
+            <span class="nav-ib-svg" id="icon-study" aria-hidden="true"></span>
+            <em class="nav-ib-badge" id="val-discovery-count">0/6</em>
+          </button>
+          <span class="ch33-nav-slot" id="ch33-nav-slot"></span>
+          <button type="button" class="nav-ib" id="btn-toggle-audio" aria-pressed="true" aria-label="开关声音" title="开关声音"></button>
+        </div>
+      </header>
+
+      <nav class="ch33-progress-dots" id="ch33-progress-dots" aria-label="六幕进度"></nav>
+
+      <section class="ch33-dialogue-layer" id="ch33-dialogue-layer" aria-live="polite"></section>
+
+      <aside class="ch33-toast hidden" id="ch33-toast" role="status" aria-live="polite"></aside>
+
+      <aside class="ch33-discovery-banner hidden" id="ch33-discovery-banner" role="button" tabindex="0">
+        <span class="ch33-disc-tag">✦ 查考发现已点亮</span>
+        <strong id="ch33-disc-banner-title"></strong>
+        <small id="ch33-disc-banner-sub"></small>
+      </aside>
+
+      <section class="ch33-deck" id="ch33-deck" aria-label="互动操作区"></section>
+
+      <div class="ch33-sheet-backdrop hidden" id="ch33-sheet-backdrop">
+        <aside class="ch33-sheet" role="dialog" aria-modal="true" aria-label="创世记第 33 章经文与查考">
+          <div class="ch33-sheet-handle"></div>
+          <div class="ch33-sheet-head">
+            <div>
+              <span class="ch33-sheet-eyebrow">和合本原典 · 查到深度笔记</span>
+              <h2 class="ch33-sheet-title">创世记 33 章 · 把祝福还回去</h2>
+            </div>
+            <button type="button" class="ch33-sheet-close" id="btn-close-study" aria-label="关闭抽屉">关闭</button>
+          </div>
+          <div class="ch33-sheet-tabs" role="tablist">
+            <button type="button" class="ch33-tab active" data-tab="discoveries" role="tab">查考要点</button>
+            <button type="button" class="ch33-tab" data-tab="scripture" role="tab">经文全文</button>
+            <button type="button" class="ch33-tab" data-tab="acts" role="tab">选幕与设置</button>
+          </div>
+          <div class="ch33-sheet-body" id="ch33-sheet-body"></div>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/ui/ch33/ch33App.ts"></script>
+  </body>
+</html>
