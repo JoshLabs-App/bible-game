@@ -1,10 +1,15 @@
-# Bible Game (open-source snapshot)
+# Bible Game 
+
+> **Main development repository / 开发主仓（2026-12-27 迁移定版）** — formerly `bible-game-oss`, now `JoshLabs-App/bible-game`. The private archive is `bible-game-old` (frozen backup, full history + content data). This repo is code + empty structure only: B-class content (lesson/scripture text, BGM/music tracks, art packs) is never committed here — the Gate workflow (gitleaks + content check) enforces it.
+>
+> 本仓为开发主仓（原 `bible-game-oss`）；私有仓 `bible-game-old` 为冻结备份。本仓只含代码与空结构，B 类内容（讲义/经文/BGM/美术）绝不入仓，Gate 门禁自动拦截。
+
 
 A browser Bible adventure game: TypeScript/Vite engine, chapter/geography game data structures, and a Godot 3D prototype.
 
 浏览器圣经冒险游戏：TypeScript/Vite 引擎、章节/地理游戏数据结构与 Godot 3D 原型。
 
-> This repository is a clean open-source snapshot: **code and empty content
+> This repository is a open-source main repository: **code and empty content
 > structure only**, with no commit history. Content data, internal documents
 > and credentials are excluded.
 >
